@@ -1,0 +1,38 @@
+services:
+  minecraft:
+    image: docker.io/itzg/minecraft-server@sha256:66761ab6b3cabe3dc3f85a35763e7590485c4ea1d6829c3b436d64a4672493d7
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 120s
+    mem_limit: "${MC_CONTAINER_MEMORY:-9g}"
+    environment:
+      EULA: "${MC_EULA:-FALSE}"
+      TYPE: NEOFORGE
+      VERSION: "1.21.1"
+      NEOFORGE_VERSION: "21.1.267"
+      UID: "${MC_UID:-1000}"
+      GID: "${MC_GID:-1000}"
+      INIT_MEMORY: "${MC_INIT_MEMORY:-2G}"
+      MAX_MEMORY: "${MC_MAX_MEMORY:-6G}"
+      MAX_PLAYERS: "${MC_MAX_PLAYERS:-10}"
+      VIEW_DISTANCE: "7"
+      SIMULATION_DISTANCE: "5"
+      ONLINE_MODE: "TRUE"
+      ENABLE_WHITELIST: "${MC_ENABLE_WHITELIST:-TRUE}"
+      WHITELIST: "${MC_WHITELIST:-}"
+      ENABLE_RCON: "FALSE"
+      ENABLE_QUERY: "FALSE"
+      MOTD: "Spore Industrial Survival"
+    ports:
+      - "${MC_BIND_IP:-127.0.0.1}:${MC_PORT:-25565}:25565/tcp"
+    volumes:
+      - type: bind
+        source: "${MC_DATA_DIR:-./data}"
+        target: /data
+        bind:
+          create_host_path: false
+    logging:
+      driver: json-file
+      options:
+        max-size: 20m
+        max-file: "5"
