@@ -5,7 +5,7 @@ Minecraft **1.21.1** / NeoForge **21.1.267** / Java **21** 的整合包。这里
 ## 玩家：安装整合包
 
 1. 到 [最新 Release](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/latest) 下载 `spore-industrial-survival-2.1.3-bridging-prism.mrpack`。
-2. 在 **Prism Launcher → 添加实例 → 导入** 中选择 `.mrpack`，将实例的 Java 运行时设为 **Java 21**。
+2. 在 **Prism Launcher → 添加实例 → 导入** 中选择 `.mrpack`，将实例的 Java 运行时设为 **Java 21**。清单含 CurseForge、FTB 等站点，Prism 可能要求确认第三方下载；请核实文件来自上面的 Release 后再确认。
 3. 从游戏主菜单进入「多人游戏」，使用服主提供的地址。推荐客户端 `2.1.3-bridging` 对应 `2.1.2` 服务端，无需给服务端额外安装 Bridging。
 
 所有 `.mrpack` 只包含模组下载清单，不捆绑 JAR。下载有问题时先确认能访问 Modrinth、CurseForge 和 FTB，而不是换成版本相近的模组。[历史版本和 v1 手动依赖](docs/releases.md) · [全部 GitHub Releases](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases)

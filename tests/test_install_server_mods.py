@@ -33,6 +33,22 @@ class ServerInstallerTests(unittest.TestCase):
             with patch.object(installer, "urlopen", side_effect=AssertionError("unexpected redownload")):
                 installer.install_mods(lock, data)
 
+    def test_download_identifies_client_to_upstream(self):
+        from urllib.error import HTTPError
+
+        from tools import install_server_mods as installer
+
+        def upstream(request, *, timeout):
+            if isinstance(request, str) or not request.get_header("User-agent", "").startswith("MollysMC/"):
+                raise HTTPError("https://maven.ftb.dev/test.jar", 403, "Forbidden", {}, None)
+            return BytesIO(b"locked")
+
+        lock = {"mods": [self.row("test.jar", b"locked", "both")]}
+        with tempfile.TemporaryDirectory() as folder, patch.object(installer, "urlopen", side_effect=upstream):
+            data = Path(folder)
+            installer.install_mods(lock, data)
+            self.assertEqual((data / "mods/test.jar").read_bytes(), b"locked")
+
     def test_bad_size_or_hash_keeps_batch_out_of_mods(self):
         from tools import install_server_mods as installer
 

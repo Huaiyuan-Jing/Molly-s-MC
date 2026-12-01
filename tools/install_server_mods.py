@@ -4,7 +4,8 @@ import argparse
 from hashlib import file_digest, sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from urllib.request import urlopen
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 if __package__:
     from .pack import available_versions, load_version
@@ -12,6 +13,7 @@ else:
     from pack import available_versions, load_version
 
 DEFAULT_VERSION = "2.1.2"
+USER_AGENT = "MollysMC/1.0 (+https://github.com/Huaiyuan-Jing/Molly-s-MC)"
 
 
 def server_mods(lock: dict) -> list[dict]:
@@ -28,8 +30,9 @@ def verify_existing(path: Path, row: dict) -> None:
 
 def download(row: dict, path: Path) -> None:
     size, digest = 0, sha256()
+    request = Request(row["url"], headers={"User-Agent": USER_AGENT})
     try:
-        with urlopen(row["url"], timeout=60) as response, path.open("xb") as file:
+        with urlopen(request, timeout=60) as response, path.open("xb") as file:
             while chunk := response.read(1024 * 1024):
                 size += len(chunk)
                 if size > row["size"]:
@@ -37,6 +40,8 @@ def download(row: dict, path: Path) -> None:
                 file.write(chunk)
                 digest.update(chunk)
     except OSError as exc:
+        if isinstance(exc, HTTPError):
+            exc.close()
         raise OSError(f"Could not download {path.name}: {exc}") from exc
     if size != row["size"] or digest.hexdigest() != row["hashes"]["sha256"]:
         raise ValueError(f"Downloaded file does not match lock: {path.name}")
