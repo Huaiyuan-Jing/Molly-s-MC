@@ -10,9 +10,11 @@
 
 **Spec:** [Public pack design](../specs/2026-11-30-public-pack-design.md)
 
+This records the initial migration. For current version naming, see the [official 2.1.3 plan](2026-11-30-official-v213.md).
+
 ## Global Constraints
 
-- Minecraft `1.21.1`, NeoForge `21.1.267`, Java `21`; default server `2.1.2`, recommended client `2.1.3-bridging`.
+- Minecraft `1.21.1`, NeoForge `21.1.267`, Java `21`; default server `2.1.2`, recommended client now named `2.1.3`.
 - Seven original archives, six tags, no Wands artifacts, no third-party JAR redistribution.
 - Work on a new deployment only; don't access the live server, move production data, or publish private machine information.
 
@@ -21,7 +23,7 @@
 1. Private lock metadata (notably `localPath`) must not reach Git; check normalized records and the staged diff.
 2. `1.0.0` has two variants with different lists and IDs; compare each regenerated manifest to its own archive.
 3. A server install must reject a mismatch before replacing a JAR; exercise a wrong hash and an existing target.
-4. `2.1.3-bridging` is client-only relative to `2.1.2`; require exact equality of their server dependency selections.
+4. The client release now named `2.1.3` is client-only relative to `2.1.2`; require exact equality of their server dependency selections.
 5. GitHub's Latest marker must not promote an older upload; set it explicitly and verify the latest endpoint and asset hashes.
 
 ### Task 1: Portable client packs
@@ -42,7 +44,7 @@
 
 **Interfaces:** `server_mods(lock: dict) -> list[dict]`; `install_mods(lock: dict, data_dir: Path) -> None`; CLI `python3 tools/install_server_mods.py --data-dir DIR [--version 2.1.2]`. The Compose service binds persistent data and publishes the Minecraft port only; users explicitly accept the EULA and choose filesystem ownership.
 
-- [ ] Test exact server-selection equality for `2.1.2` and `2.1.3-bridging`, client-only exclusion, size/hash failure, and refusal to overwrite mismatched existing files. Use mocked downloads.
+- [ ] Test exact server-selection equality for `2.1.2` and the client release now named `2.1.3`, client-only exclusion, size/hash failure, and refusal to overwrite mismatched existing files. Use mocked downloads.
 - [ ] Confirm the new tests fail, then implement the installer with size and SHA-256 verification and staging before installation. Document using a dedicated data directory, Docker startup, TrueNAS YAML paths and UID/GID, and verification without production access.
 - [ ] Confirm the full unit suite and `docker compose config` pass with example settings; try a fresh isolated boot if the local container engine and upstream dependencies are available. Record separately whether the game server actually booted.
 - [ ] Commit the server tooling and deployment guide.
@@ -51,10 +53,10 @@
 
 **Files:** `README.md`, release notes under `docs/`; transient staging outside Git under `/tmp/opencode`.
 
-**Interfaces:** GitHub tags `v1.0.0`, `v2.0.0`, `v2.1.0`, `v2.1.1`, `v2.1.2`, `v2.1.3-bridging`; assets `spore-industrial-survival-<version>-<variant>.mrpack` and `SHA256SUMS`.
+**Interfaces:** GitHub tags `v1.0.0`, `v2.0.0`, `v2.1.0`, `v2.1.1`, `v2.1.2`, and the recommended client (now `v2.1.3`); assets `spore-industrial-survival-<version>-<variant>.mrpack` and `SHA256SUMS`.
 
 - [ ] Document Prism/Java 21, the `1.0.0` manual dependencies, the recommended client/server pairing, and the release naming convention.
 - [ ] Stage explicitly named historical files under their new names; verify archive integrity, exactly one manifest per archive, original SHA-256, and absence of the excluded candidate.
 - [ ] Verify tests, Compose configuration, and a staged allowlist/privacy audit; commit and push `main` non-forcibly to the confirmed public repository.
-- [ ] Create six Releases with original bytes, version-specific notes, and checksums. Explicitly mark only `v2.1.3-bridging` Latest.
+- [ ] Create six Releases with original bytes, version-specific notes, and checksums. Explicitly mark only the recommended client Latest.
 - [ ] Check the public branch and latest-release endpoint; download each tag’s assets and verify them against the local staged checksums before reporting success.

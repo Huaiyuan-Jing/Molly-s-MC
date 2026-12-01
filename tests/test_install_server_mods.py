@@ -14,7 +14,7 @@ class ServerInstallerTests(unittest.TestCase):
 
         stable = server_mods(load_version("2.1.2"))
         self.assertEqual(len(stable), 33)
-        self.assertEqual(server_mods(load_version("2.1.3-bridging")), stable)
+        self.assertEqual(server_mods(load_version("2.1.3")), stable)
         self.assertNotIn("zergatul.freecam-2.3.2-neoforge-1.21.jar", [row["name"] for row in stable])
 
     def test_downloads_only_server_mods_and_is_safe_to_repeat(self):

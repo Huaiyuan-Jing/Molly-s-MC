@@ -1,12 +1,14 @@
-# 公开整合包与部署设计
+# Public pack and deployment design
 
-## 目标与方案
+This describes the initial migration. See the [official release design](2026-11-30-official-v213-design.md) for the later version naming and documentation update.
 
-让服主可在其他设备维护打包流程，也让后来者能启动自己的服务端；公开发布已有客户端整合包。在仅公开客户端和同时提供服务端模板两个方案中，选后者：多维护一份部署说明和服务端锁定安装流程，但不要求访问原来的 NAS。
+## Goals and approach
 
-## 交付
+Publish existing client packs and let both maintainers and newcomers build packs or start their own server without access to the original NAS. We chose to publish client tooling and server templates rather than client downloads alone. This requires maintaining a deployment guide and a locked installation flow, but makes self-hosting possible.
 
-- 仓库公开 README、统一的 Python 打包命令、脱敏后的依赖锁、Docker Compose / TrueNAS 全新部署指南和最小验证。只迁移经过审查的输入，不整体复制旧目录。
-- 使用 Minecraft 1.21.1、NeoForge 21.1.267 和 Java 21。默认服务器为 `2.1.2`；`2.1.3-bridging` 是可连接该服务器的客户端更新，不新增服务端模组。部署模板创建新世界，不复刻原服存档或生产配置。
-- 发布 7 个原始 `.mrpack`，按清单版本归入 6 个 GitHub Releases；`v1.0.0` 包含 Prism 和手动依赖两个变体。文件名形如 `spore-industrial-survival-2.1.2-prism.mrpack`。仅改名，不改历史制品内容；每个 Release 附 `SHA256SUMS`，推荐下载指向 `v2.1.3-bridging`。
-- Wands 候选包和对应锁不进入仓库或 Release。生产地址、玩家资料、日志、凭据、备份和私有路径不上 GitHub；不操作在运行的服务器，不分发第三方 JAR。
+## Deliverables
+
+- Publish the README, a unified Python build command, sanitized locks, Docker Compose and TrueNAS instructions, and basic verification. Migrate only reviewed inputs, not the entire original directory.
+- Use Minecraft 1.21.1, NeoForge 21.1.267, and Java 21. The default server is `2.1.2`. The client release that became `2.1.3` connects to it without adding server mods. The template creates a new world rather than copying the production save or configuration.
+- Initially publish seven original `.mrpack` files across six GitHub releases. `v1.0.0` has Prism and manual variants. Use names such as `spore-industrial-survival-2.1.2-prism.mrpack` and include `SHA256SUMS` with each release.
+- Exclude the Wands candidate and its lock, production addresses, player data, logs, credentials, backups, and private paths. Do not modify the running server or redistribute third-party JARs.

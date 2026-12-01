@@ -34,17 +34,20 @@ class PackTests(unittest.TestCase):
 
     def test_repeat_build_is_byte_identical(self):
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "spore-industrial-survival-2.1.3-bridging-prism.mrpack"
+            path = Path(folder) / "spore-industrial-survival-2.1.3-prism.mrpack"
             for _ in range(2):
-                result = self.run_pack("2.1.3-bridging", "--output-dir", folder)
+                result = self.run_pack("2.1.3", "--output-dir", folder)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 data = path.read_bytes()
                 if _ == 0:
                     first = data
             self.assertEqual(first, data)
+            with ZipFile(path) as archive:
+                index = json.loads(archive.read("modrinth.index.json"))
+            self.assertEqual(index["versionId"], "2.1.3")
 
     def test_unknown_versions_and_unsupported_variant_are_rejected(self):
-        for args in (("../2.1.2",), ("2.1.3",), ("2.1.2", "--variant", "manual")):
+        for args in (("../2.1.2",), ("2.1.3-bridging",), ("2.1.2", "--variant", "manual")):
             with self.subTest(args=args):
                 result = self.run_pack(*args)
                 self.assertEqual(result.returncode, 2)
