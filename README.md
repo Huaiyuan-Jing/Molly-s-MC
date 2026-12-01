@@ -6,7 +6,7 @@ A modpack for Minecraft **1.21.1**, NeoForge **21.1.267**, and Java **21**, with
 
 1. Download `spore-industrial-survival-2.1.3-prism.mrpack` from the [latest release](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/latest).
 2. In **Prism Launcher → Add Instance → Import**, select the `.mrpack` and set the instance to **Java 21**. Prism may ask you to confirm downloads from CurseForge and FTB. Verify that the pack came from the release above before proceeding.
-3. Open **Multiplayer** from the Minecraft main menu and use the address provided by your server operator. The `2.1.3` client works with the `2.1.2` server; do not install Bridging Mod on the server.
+3. Open **Multiplayer → Add Server** from the Minecraft main menu and enter `130.131.17.129:25565` to join the public Molly's MC server. The `2.1.3` client works with the `2.1.2` server; do not install Bridging Mod on the server.
 
 The `.mrpack` files contain download manifests, not mod JARs. If a download fails, check access to Modrinth, CurseForge, and FTB instead of substituting a different mod version. See the [release history and v1 manual dependencies](docs/releases.md) or [all GitHub releases](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases).
 
