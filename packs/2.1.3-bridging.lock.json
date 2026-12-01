@@ -1,0 +1,504 @@
+{
+  "versionId": "2.1.3-bridging",
+  "name": "Spore Industrial Survival V2.1",
+  "minecraft": "1.21.1",
+  "neoforge": "21.1.267",
+  "java": 21,
+  "mods": [
+    {
+      "name": "spore_1.21.1_2.2.0j_neo.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/X661i40C/versions/DwE3w8IX/spore_1.21.1_2.2.0j_neo.jar",
+      "size": 119073141,
+      "hashes": {
+        "sha1": "43b07f98a760328a6d092f8a8c502e6ea81989e5",
+        "sha256": "0cdb027eb53e6872bdb8de601dc52c176fcb6ddd33a0a2e20a66392937c3d5fe",
+        "sha512": "e9830e70d02aeea60eaf0a0484ca153bb8e5d82665142a9b2bf7130850f083dad6e5f30f10a78e3191819ff093108c07664afaf6625a5e1d3f514c9f67fdd15b"
+      }
+    },
+    {
+      "name": "create-1.21.1-6.0.10.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/UjX6dr61/create-1.21.1-6.0.10.jar",
+      "size": 19123767,
+      "hashes": {
+        "sha1": "0e97e49837bed766e6f28a4c95b04885d6acc353",
+        "sha256": "ef87fe5709f1ba1f5b8bb20a2925b5afb4669e178fd6d8bf10c167759eefe37a",
+        "sha512": "11cc8fc049d2f67f6548c7abfada6b82a3adb5c7ca410a742de04bbca76e03862c518721b88d806f6e6d768a4d68531fdb903a85859b25d1484d550cc7bafd4b"
+      }
+    },
+    {
+      "name": "FarmersDelight-1.21.1-1.3.4.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/XTVZDOol/FarmersDelight-1.21.1-1.3.4.jar",
+      "size": 3160490,
+      "hashes": {
+        "sha1": "27675ddfcb8cc37e6ea1ab6c15051c7949d94657",
+        "sha256": "139ad7696462c89c03eea463f805abffa552526c5dadaadae221dd9624cb197c",
+        "sha512": "1f6f8796469f747cff36f477b4f589a3d69613882399f9ee7f86db36c7bca9aa4828731f43db15dc6c7f5a4c1bbe3d4092a232e8cef010b09cec0581848fda90"
+      }
+    },
+    {
+      "name": "createbigcannons-5.11.7+mc.1.21.1.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/GWp4jCJj/versions/bOiDu0LS/createbigcannons-5.11.7%2Bmc.1.21.1.jar",
+      "size": 3771506,
+      "hashes": {
+        "sha1": "c90ee0b2142e2c58d233e150cb3a24c7cb07eb2d",
+        "sha256": "ea017ab94637032d039899d88404838d173fa0e6286657cae6a6c3af459e87ca",
+        "sha512": "24f414dfbb973a0f4d9c9b2aa059edc7bed4d23b4f39eb1f7d23a1d6b437e3b5d64cca6e4b85ff7eb2815743fa711d54ad652bffe96d1eb1234544716006440d"
+      }
+    },
+    {
+      "name": "ritchiesprojectilelib-2.1.2+mc.1.21.1-neoforge.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/B3pb093D/versions/hZ6B2Z0x/ritchiesprojectilelib-2.1.2%2Bmc.1.21.1-neoforge.jar",
+      "size": 76369,
+      "hashes": {
+        "sha1": "ec2e4996f8bee8714173e603e379fef8a6901765",
+        "sha256": "cc509060833736fb650aa4c36b1ce33a7eeeb9ca6e9f8e80a7c951c9e7487b24",
+        "sha512": "6d64c84505a5a8fbb96d106603065465c5a2314ec09636900c5c1a31014c12fa68f1a41e758313cbf0d6f95d9a1f53bd67339020f7d8db0e184c23f66aee0330"
+      }
+    },
+    {
+      "name": "CreateDragonsPlus-1.11.9.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/dzb1a5WV/versions/b0u9vk8C/CreateDragonsPlus-1.11.9.jar",
+      "size": 1085674,
+      "hashes": {
+        "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb",
+        "sha256": "37f05a6775bbe811fe8c2833fa6289a1c704d0b25bdd5f239d343a5c6f62ed8a",
+        "sha512": "43299e49afe7132515aa8ad545b8c9566d90f12cfb39456b3d6e1ebc8e03f05787fbc420e7cc9495df4d6b585d13e7a4c4c7385f82f20aeb829c9491b725af53"
+      }
+    },
+    {
+      "name": "create-central-kitchen-2.6.2b.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/btq68HMO/versions/qZxkZR8W/create-central-kitchen-2.6.2b.jar",
+      "size": 511818,
+      "hashes": {
+        "sha1": "796355e592455c84c4eee8b7cd998734a9500c0d",
+        "sha256": "5b9ad4df5b53a6c2450f52dfacd58ad51d77ca5ca562547aeec7601c9f9ec192",
+        "sha512": "d4d0a383b5288a7272392ae475d67bc947cd019bc627612bd01992f5ecd702bda078fe75302b83c9619eb26a754195e9ef5f2212cb200eef802bb7d49c255358"
+      }
+    },
+    {
+      "name": "createaddition-1.7.2.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/hsjVajlP/createaddition-1.7.2.jar",
+      "size": 1772844,
+      "hashes": {
+        "sha1": "8e7158d3144b1ee97e58092fe006675b0e09f6d8",
+        "sha256": "71e9c3ac39089e72c1e47a129a44e41eb55efc9534eecfdead8da8fb64313414",
+        "sha512": "f3a3ddb5600189da818fc71ea659d17f0d1097c5ad664433eed400b3ecc67d0f9305b348e5b7c5fd872d7a6e51330c7158b3181e77192c576c205a74dd0298ff"
+      }
+    },
+    {
+      "name": "sophisticatedcore-1.21.1-1.5.39.2489.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/9e7VbbdS/sophisticatedcore-1.21.1-1.5.39.2489.jar",
+      "size": 1855442,
+      "hashes": {
+        "sha1": "27d19713fec2c1b1e8e8158b2c7e285d6153778b",
+        "sha256": "af0e9d718858abd41c5886475d5ed9c797a4e4536567a2095d4cf60fe5e84774",
+        "sha512": "eb11155bbebd1e84957ccd3207ab54a0f9c47f09796bd8fdcc23aeaa16def26661c070e30846bb9eae752e08c0ee510eb2cd4c790bf2e4575212907fef9cde1d"
+      }
+    },
+    {
+      "name": "sophisticatedbackpacks-1.21.1-3.26.22.2257.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/CbYrTzNh/sophisticatedbackpacks-1.21.1-3.26.22.2257.jar",
+      "size": 1266183,
+      "hashes": {
+        "sha1": "098cd62db8b38b937ca821d1de8511b9ed2c7142",
+        "sha256": "261c8dea7d3b2794fd613089d2589a9db2de7522fe153a6d9ebcac1683250ad0",
+        "sha512": "19718945b6db0bbd25ca80ef6ec8c76b50c214c80663297a08321dd3252c5a9780f94c1caffb618fc87bf8eec1bf0afceefcdeede9fa121d81407b6d4dd1d69c"
+      }
+    },
+    {
+      "name": "balm-neoforge-1.21.1-21.0.67.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/gMedgtzL/balm-neoforge-1.21.1-21.0.67.jar",
+      "size": 786010,
+      "hashes": {
+        "sha1": "68c95ca8a6a87d26199d43ff6978bc94949329e3",
+        "sha256": "eaae887582a67a02f55a970ec2d7353f1886a99924ed6144aa4d898266606c34",
+        "sha512": "ad4f4df829b1195446486df818c2c1f0bf6738cb1b30cfdbf9eae4855ce62a66b00f2dc5e0a87409f25ce4eba9bd5c94e1b10d1940af451d5ef7dd7f4b3d8ebd"
+      }
+    },
+    {
+      "name": "waystones-neoforge-1.21.1-21.1.47.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/sE6fMBGR/waystones-neoforge-1.21.1-21.1.47.jar",
+      "size": 1254420,
+      "hashes": {
+        "sha1": "51c3390c2555416979905f9d1b05ebc1a4de29c8",
+        "sha256": "1b6afa9fd9ec3e2153001353e6a16e84c8d6c94a17257acc61ff3286c5518353",
+        "sha512": "24ee96445e68827b66d4e64e9670c6df4a635300afab7909a99764bf00182d1d0ea48808ae2d5041143dbad425662068f9ccdc55ad21bbdf9ed9e64f7c9e4d35"
+      }
+    },
+    {
+      "name": "open-parties-and-claims-neoforge-1.21.1-0.33.0.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/gF3BGWvG/versions/yWmXD7GW/open-parties-and-claims-neoforge-1.21.1-0.33.0.jar",
+      "size": 1903256,
+      "hashes": {
+        "sha1": "6075cf36ac8d70bd1fd870e0eb9ac84685388df7",
+        "sha256": "77eadbbb7cbd7298d9a99070ebde552b765dd91bdad5054c9f845a17d2931765",
+        "sha512": "646fd9796ef2dfd1132e22aacf1a417639233d90fb7eb862a718badfed955d54714c88327b7ddc651f98cd5b7d2a80e8c91233d2232680d4998fdd10ef392ffb"
+      }
+    },
+    {
+      "name": "xaerominimap-neoforge-1.21.1-26.6.0.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/irjR7dHk/xaerominimap-neoforge-1.21.1-26.6.0.jar",
+      "size": 2186351,
+      "hashes": {
+        "sha1": "551e8e2aa3498b506cc949a74606cdc0380e5e00",
+        "sha256": "d3398221b2262abfe2d394b588122e5b3fd2e4d8c4bf66a5fd357352fcf51b2e",
+        "sha512": "d56b93ddb921285624b491d6a85aba23748bec9974867399c881c257eb25a746df92a735473adf3a6875e0928a56ff78245d5238eb9207b0e45c3fec20c896dc"
+      }
+    },
+    {
+      "name": "xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/SnQ4SoDe/xaeroworldmap-neoforge-1.21.1-1.47.0.jar",
+      "size": 1427078,
+      "hashes": {
+        "sha1": "2936c9cb9dfbdab145fe6f1e8ae2c68915246a5f",
+        "sha256": "6a42b6f01bd96b496e5fcc07d4541bad1a699d9ec8ad58ad40d5dcfe23a7d4c7",
+        "sha512": "4d2d78bc85afa002f682ef344b7284cf1baa4903cc5a11cd1d7bd260ac63952580ae717bab47079540ead633cdd5d8e4fdf230dc99a68bcb7a269500e7dada13"
+      }
+    },
+    {
+      "name": "mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/V6oWFnxW/mezz_config-1.21.1-neoforge-0.7.1-standalone.jar",
+      "size": 347249,
+      "hashes": {
+        "sha1": "2382e29c9a0f44d4f4b9baa4cb3f6a356e048e60",
+        "sha256": "c42510938584eda0aae134003e367d745fd32ceac1836221cecac4cbc7bfa3a1",
+        "sha512": "e3576344d96b4734d35c7ceb969020ef728a666b771fb6da0465d08d940daff3c48352f6f3ca989edbe7fff57737d2fea4621f6422e858f95efe9fa70b46dfb2"
+      }
+    },
+    {
+      "name": "jei-1.21.1-neoforge-19.71.0.475.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/oXFV6wK5/jei-1.21.1-neoforge-19.71.0.475.jar",
+      "size": 7091096,
+      "hashes": {
+        "sha1": "0154e6da348e4639f1fdbe2df834f94afcc5368c",
+        "sha256": "4a9a18873d6201184a5b2e879db03e1e0dd427894f9b968461a13e7ac184300f",
+        "sha512": "a02d3608093af816e3f2794f8d6e4be17d090a27787a07281c7dc576dd68208a6ebbcd04869ab2e11d05ae7d58dc9841fe894b33999732a2fbcf7fa81032ab47"
+      }
+    },
+    {
+      "name": "Jade-1.21.1-NeoForge-15.10.6.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/eYz2YBGT/Jade-1.21.1-NeoForge-15.10.6.jar",
+      "size": 726853,
+      "hashes": {
+        "sha1": "88ee316e68900080b017f60c12162e2731924cf8",
+        "sha256": "276f1f65a20d04f536989c4f311949d770b52c440c23c2b904a08860f3c93810",
+        "sha512": "dad9755dce8d85d914fc4df2baa0211f13e5839a71c1925fdd01f69081a95e30a2934e6273f8b01f0169adebe7a9dae57a8d904de0c4cb36dc17369bb474f0f2"
+      }
+    },
+    {
+      "name": "sable-neoforge-1.21.1-2.0.6.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar",
+      "size": 12986135,
+      "hashes": {
+        "sha1": "cf46f7e8c1511f170abcdbee739944f0540549bf",
+        "sha256": "9c199157843bf953a47dff625fc5bb41c01a90538d35ad18e6996bbcb8a617c2",
+        "sha512": "76d293ce751a01cb9c095a3659b0a41e03e005480bc9d76dfdc73ec7c2eabf7923740c7b077921d42616673c496cd5143569f2085ddcebe174fd91d81e2a04b8"
+      }
+    },
+    {
+      "name": "create-aeronautics-bundled-1.21.1-1.3.3.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/oWaK0Q19/versions/demX2roU/create-aeronautics-bundled-1.21.1-1.3.3.jar",
+      "size": 33133981,
+      "hashes": {
+        "sha1": "fc2757dad6ac888fc7624865d8ad2d2e02fad8f3",
+        "sha256": "f430c52eedc1a20f7458c9f5b07cc212fe90869bd302c69c6dedf7b75a2a5c9f",
+        "sha512": "e28026fd6447b997f2c9b81c1d939094cf26c5c8572c6194b65282106f17257729efaecec670d0f2c84c6d7b2160102b08abb4e5822cf0fc01a4f4c74e5640a8"
+      }
+    },
+    {
+      "name": "collective-1.21.1-8.87.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/e0M1UDsY/versions/MvfIbC5P/collective-1.21.1-8.87.jar",
+      "size": 1634586,
+      "hashes": {
+        "sha1": "c202e2894c366b8203db435acc83ea225fb20bb2",
+        "sha256": "81503885e59ea463e858271e3d224505519bff475d59a43e73964d645c0577fc",
+        "sha512": "2741b4b42def6f5f8bbfa9d73c1548e606017173ca7b045d507fa050d2d56dc6cda979d7a5ec9946eb2d5ba7a7f5a8c8dee0949fe389ae1989c1b086d609a856"
+      }
+    },
+    {
+      "name": "treeharvester-1.21.1-10.2.jar",
+      "side": "server",
+      "url": "https://cdn.modrinth.com/data/abooMhox/versions/INIVZnWD/treeharvester-1.21.1-10.2.jar",
+      "size": 157712,
+      "hashes": {
+        "sha1": "1d313c69718cd58df722fc8b4f140a7a924458cc",
+        "sha256": "4cc70a12cd43b21dd4cd7e9b21af47c087d12cbe96495805f2455730ee4f04c7",
+        "sha512": "0d56de1e598b1db59f63bc1e853e0a72d710e233b669f775de6fe8fe032aa12e67eb7f3e2723059aedd0d465f13ee07e89affcd62c87917ba793dc991d49c423"
+      }
+    },
+    {
+      "name": "MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/9I21YYxf/MouseTweaks-neoforge-mc1.21-2.26.1.jar",
+      "size": 73938,
+      "hashes": {
+        "sha1": "6dae57f4f50f7808d2ed9a18f6cd1c0d4640c6bc",
+        "sha256": "68e6f4201c5de97b77929a7215c9552495696ca6a3bf3ae4eacc34e135f6cc8b",
+        "sha512": "f95c0cc881211ee0442434976775e07aae40b4a2ba4e3a85455bc57ca9d3c991e239cd98374a8abd442dc9c378dcd9001e2caa1bf69991d424b5652dd7f3483b"
+      }
+    },
+    {
+      "name": "appleskin-neoforge-mc1.21-3.0.9.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/uAKA6Laj/appleskin-neoforge-mc1.21-3.0.9.jar",
+      "size": 75804,
+      "hashes": {
+        "sha1": "81cf0e668f991f83ac8820c386fbd6c9c3602246",
+        "sha256": "38b48dd6231341c9f964ce6e42c57ec866c6cc8f72bec938390a59bafb3922df",
+        "sha512": "f4ea46273e407334b63e262e2555c9a8204f7b5e60f23f272fbaa83ad9e88800e0ee186aca840710df2dbe0a18b37758695fef2ae1a902c10b3706e3de772937"
+      }
+    },
+    {
+      "name": "spark-1.10.124-neoforge.jar",
+      "side": "server",
+      "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/v5qtqRQi/spark-1.10.124-neoforge.jar",
+      "size": 3642581,
+      "hashes": {
+        "sha1": "9430cc2ab64ff89d698be593769fb9f9ee4efae6",
+        "sha256": "647e8a81afbe414dba1df4ba15fd06c5d32d4cb544e68828405e8e074c2e16db",
+        "sha512": "f86ce34f2759c69df82578c397ff55b666c84626229a98f598458b960c21b38c95d6bfef4772af7f963c4f4868e5e2d9aef6b99c1d51bab55bf45e0e6e6b5ed4"
+      }
+    },
+    {
+      "name": "ferritecore-7.0.3-neoforge.jar",
+      "side": "server",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/x7kQWVju/ferritecore-7.0.3-neoforge.jar",
+      "size": 121559,
+      "hashes": {
+        "sha1": "9563692efb708b6b568df27a01ec52f6311928ef",
+        "sha256": "d87ea28262715ebff45b8a82d493e6b468e7a4521bc021df5d88302196d030a8",
+        "sha512": "19af89a2075bb10a63884fa853ebf84b02c79dc3242430ecdad056fd764fdcde367a7303276b329df01b0736e2ef264c5d80c7dc92c6aebd244f556a230bb417"
+      }
+    },
+    {
+      "name": "ftb-ultimine-neoforge-2101.1.15.jar",
+      "side": "both",
+      "url": "https://maven.ftb.dev/releases/dev/ftb/mods/ftb-ultimine-neoforge/2101.1.15/ftb-ultimine-neoforge-2101.1.15.jar",
+      "size": 177109,
+      "hashes": {
+        "sha1": "c96a7cc0b52bf919660ea61c1536cebd9d5773b3",
+        "sha256": "1393a85ceb6e4794450d5f06043e3a033278e31b86de8e03950d8b87604b2213",
+        "sha512": "5938cf3f58b210769539de86e97769f84fe72d60eec6a6d13ecf9d26da5d24c9863c98b70ae688eea9433aef52d0226fd2c9b6f5196012a3a2cba0792e6e3985"
+      }
+    },
+    {
+      "name": "architectury-13.0.12-neoforge.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/xGfBrBzj/architectury-13.0.12-neoforge.jar",
+      "size": 584731,
+      "hashes": {
+        "sha1": "646dace27624ac08ad8d229fe15f6601a8b7fbb2",
+        "sha256": "aa558d884c9d35399bf5471e042d6be30c32e4a1cf0a5d06a4480ad49dba3ac0",
+        "sha512": "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f"
+      }
+    },
+    {
+      "name": "tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/9623/169/tacz-neoforge-1.21.1-1.2.0-hotfix.jar",
+      "size": 68558038,
+      "hashes": {
+        "sha1": "760cfbbd52783213567d4d7b167caafd1654854b",
+        "sha256": "f07dc9cab8c3baa27bbbb740e38c30512cae38972d5d4792a3c0d21bc82ad601",
+        "sha512": "cd14c1a2711164353c400e620459ca82f3f890e641789e79fa3710eea727973b36a09ec7330652fd52cf92664c7bd867e3df49fadb390da052df0c136b658349"
+      }
+    },
+    {
+      "name": "tacz_turrets-neoforge-4.4.0-1.21.1.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/9641/670/tacz_turrets-neoforge-4.4.0-1.21.1.jar",
+      "size": 1680846,
+      "hashes": {
+        "sha1": "c141f9c37b16f99a4490baae8c306d9bd1506abb",
+        "sha256": "1409025cb4c36d2a21ce9a3bc3bf342858d33c67bdd85bf3550a5a5aa07a24f3",
+        "sha512": "e203210175917beb2c296641b69317b348e12fc954bd52ccb08ee75062e3e08cdbfb68976609c3f1b881315a7b2ddc027820ebfd966633fdfb4ad9888b10211f"
+      }
+    },
+    {
+      "name": "create_connected-1.3.3-mc1.21.1.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/8777/573/create_connected-1.3.3-mc1.21.1.jar",
+      "size": 6786784,
+      "hashes": {
+        "sha1": "72c3653116562dbab38dac123f8effc73c747cc9",
+        "sha256": "89d2404d2d5bc696b1813e39b9d1616a41888f74a648771152b0b0323a490265",
+        "sha512": "bd5554afb37bc32d633ddcc9dac791a040021fc65004dc0dce1cb9247034525a28eb2d4cdccb1189be1c7562f29f2c5571ba5b757236b4253fae250f3067e275"
+      }
+    },
+    {
+      "name": "createsifter-1.21.1-2.3.0.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/8418/559/createsifter-1.21.1-2.3.0.jar",
+      "size": 709755,
+      "hashes": {
+        "sha1": "4cd4866a74e7da5b5d4a84ec5757ceeb17cf80f1",
+        "sha256": "79868995cab8e0002ee27245450b24f22ed84d87296bb93fdab312d02c178cbc",
+        "sha512": "45dc85de21ae015e9dbaa151972e7ee114e2135b667e58a33bde5ce48821b0bb03965b79fb4a9ca1a494ac6f16f45a0a47031b4c1a44d86eb1250e73fb290e77"
+      }
+    },
+    {
+      "name": "mechanicals-1.21.1-1.1.6.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/8418/818/mechanicals-1.21.1-1.1.6.jar",
+      "size": 2022181,
+      "hashes": {
+        "sha1": "65818a9a904983c39acfd7b2da3fe784bd35e83b",
+        "sha256": "0ce9bb97a68a2fc7340695eacd5b9898f2dc481dc6384df62bfb10c92c9de549",
+        "sha512": "84bfcd2cbd061eb1516fc2adbca0e599a38372b80ef9f5713de70be48d072243b1c5cb84c13177c35f333b6bcf16aa1f70dbd0964ed18e14c2bff733c531c6bc"
+      }
+    },
+    {
+      "name": "toms_storage-1.21-2.4.2.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/8769/956/toms_storage-1.21-2.4.2.jar",
+      "size": 856803,
+      "hashes": {
+        "sha1": "592af3bc4768c804c4929af16961ca2a1a916942",
+        "sha256": "a703e28391b914298223a515238c8729007606f2f967a83b65b8d5cb39e0789d",
+        "sha512": "53db61b4486616b3a78dfff83b58f9424dd9bf525ea3db4e444ff0403fb70aa9ab7fc097dff2f49665e480bce936b32be76b3051a5aff217898b2b94d846d30b"
+      }
+    },
+    {
+      "name": "ftb-quests-neoforge-2101.1.39.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/9650/792/ftb-quests-neoforge-2101.1.39.jar",
+      "size": 1670999,
+      "hashes": {
+        "sha1": "d5a0de6ad0517fd843ea830b49b06287c0686906",
+        "sha256": "40f9bea7bb96e8129303b0dc1b9e47b38234f52018ff332f967be03df07a466e",
+        "sha512": "7fcb961c60fef951b4c3cbfd33c86fbffb22359a73794e78379398fd2254361dd318984b6311ad67919f4d6a0d049bf8782064c7a939f19fba813dd41d2a4c99"
+      }
+    },
+    {
+      "name": "ftb-library-neoforge-2101.1.40.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/9650/381/ftb-library-neoforge-2101.1.40.jar",
+      "size": 1643436,
+      "hashes": {
+        "sha1": "e5f24391a447754dbc6d37d866981f47d67bb664",
+        "sha256": "d97d8ae91b5049406f1bac5634ecbceafe7ff0f00e850047792deef4aec05d50",
+        "sha512": "e8c6b9670b8fbf20b3e7fde910ed7b3b5a6827180a3373bab3041e6f764a32e8048cbfaed66bc3bea8ace0ba8fd6bf60289ec00e68054c6505ab80a0b11168a1"
+      }
+    },
+    {
+      "name": "ftb-teams-neoforge-2101.1.12.jar",
+      "side": "both",
+      "url": "https://edge.forgecdn.net/files/9434/81/ftb-teams-neoforge-2101.1.12.jar",
+      "size": 308430,
+      "hashes": {
+        "sha1": "9c831fbbbccf2178827c3ccf278b2f2a0ce57306",
+        "sha256": "b3f33436070b7ae4a706280561f1d2f1d1eb1a089cb13ec9851e99646165aed2",
+        "sha512": "c2c8853615c1ec97e0ace07c320db8f0ad4a18c59746e1d30c86f7af0e6ad36d9bbfe0ca6a365aa63d29244e1690323296fb29d99a38bab97e2c19181a57e376"
+      }
+    },
+    {
+      "name": "InventoryProfilesNext-neoforge-1.21.1-2.2.4.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/O7RBXm3n/versions/PGkcsaK7/InventoryProfilesNext-neoforge-1.21.1-2.2.4.jar",
+      "size": 1286132,
+      "hashes": {
+        "sha1": "f2975061bdfc438549a7850eec0bef2c922d2326",
+        "sha256": "417cb5bc93ab2123bce815aded84a91e7ccb302565a5736d04542f7c30f36436",
+        "sha512": "10cd7d8608761191581fd151210349d380450deaf98b73ca53b689a54938208224a2bb922251a990640cd72a1eb6ceaddd2026efef2da61a3028fa1b3e7b4d28"
+      }
+    },
+    {
+      "name": "libIPN-neoforge-1.21.1-6.6.3.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/onSQdWhM/versions/BGe4KMlE/libIPN-neoforge-1.21.1-6.6.3.jar",
+      "size": 626146,
+      "hashes": {
+        "sha1": "baab9e8cae3d2b77b5e172b5694e465ee9f30d4a",
+        "sha256": "98f061ba69d31764fa10ab7810ca49062633e107a6b261ba3b66dc25ba5fef7b",
+        "sha512": "89383465eb8dfa296e7518dd0e6ddc1a242f4537a3183425f2319c79a3e97843ded0f5e13f86b095f2f09beacd2a1f249f554e0f4e18291209720826031a8b93"
+      }
+    },
+    {
+      "name": "kotlinforforge-5.13.0-all.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar",
+      "size": 7364729,
+      "hashes": {
+        "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237",
+        "sha256": "1aa52c3e992d8ee4d1b9e9bdb0c62bf7ad03845195136d63f312ade6f30809de",
+        "sha512": "64a26f73e3299ad09b350d3421e3f97a5ccd158d1936fb50fc57f3c88bf6fd33814568bf43a0886f79ada4be65d65d232d9e20a901833150ec5b89a01c46d459"
+      }
+    },
+    {
+      "name": "jei_plus_plus-1.1.0-1.21.1.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/rWvilYPW/versions/YFVi5Lls/jei_plus_plus-1.1.0-1.21.1.jar",
+      "size": 416977,
+      "hashes": {
+        "sha1": "3be4b95f04424d9162cf11c4b3b582cc6f7a806d",
+        "sha256": "45bfb4cdcfcc4f751ab9552ef3be9c878288a1edeb970fc6f193515b33df462d",
+        "sha512": "e9a2fc3fa40a0fae0ba64d7bbb5e120c6e3a40ec94cffc83d1bd840d7cc29f5a8946fac5811ddce4bfb551465f1d0f27aa2613ed21654648aac87af21a718407"
+      }
+    },
+    {
+      "name": "easy-villagers-neoforge-1.21.1-1.1.49.jar",
+      "side": "both",
+      "url": "https://cdn.modrinth.com/data/Kaov2qgi/versions/Z8Z2WZUm/easy-villagers-neoforge-1.21.1-1.1.49.jar",
+      "size": 456636,
+      "hashes": {
+        "sha1": "bb021918037fb2ceba03456948eaa966c7f28d53",
+        "sha256": "430a4b534c27d2fbbdf6c40bc3b9887a89a59d1a8cad6301246afc66dc721715",
+        "sha512": "8d74ed2130cc8b5b07b71378abb645f2e6326580b5f3a8ceb5ab3ae7be8a80d17b2e9afb302b82173d572f65e415696786de58676968c818879731404e23806e"
+      }
+    },
+    {
+      "name": "zergatul.freecam-2.3.2-neoforge-1.21.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/n50wKSgO/versions/VPcpQA8M/zergatul.freecam-2.3.2-neoforge-1.21.jar",
+      "size": 63965,
+      "hashes": {
+        "sha1": "d8c48f084e536b37a734b69202ac36781d49de65",
+        "sha256": "73ea5c028b2ace1ea6f4720fed97bf49a9b9b1a05de44a06be355098fced37ff",
+        "sha512": "97a2c35ba731441593148d923eb5e5e251f57acd1f4826eae58f97ffc2bf163b20f22ea84f90b931467efdadbfaaab8be98c955b3b4f9ced35a200ef18d4975b"
+      }
+    },
+    {
+      "name": "BridgingMod-2.6.2+1.21.1.neoforge-release.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/lO3s8hjs/versions/GiR8tHNc/BridgingMod-2.6.2%2B1.21.1.neoforge-release.jar",
+      "size": 5924051,
+      "hashes": {
+        "sha1": "18c4fdadf7d1b4632ae0e0914e4075847306b52f",
+        "sha256": "382f3688c1a6c93ae96c12e8c7b3f529aa1a2f7dd07c2aaabda5e0b28464715b",
+        "sha512": "315129fd67381cfc799aa51fcd6ee511fdb6959a8b60f33afc9ea48c7cc13c689d6d56fcd2c793d8ce9ba95f7a37a5fe94c4422baa8c011592153ad2bd47dbd5"
+      }
+    },
+    {
+      "name": "yet_another_config_lib_v3-3.8.2+1.21.1-neoforge.jar",
+      "side": "client",
+      "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
+      "size": 1118651,
+      "hashes": {
+        "sha1": "fe270c9f6e0a8142cf316944087f5109cef08bbb",
+        "sha256": "b5c30321b46cfaa521645a04aff89d2804d8167a25bb23ad4b1ae8da73093a2f",
+        "sha512": "583de19b927ce8050c2b7d5e60b75accc69e325e5aac85c27994c82a9dec2e4e078343fa1d4c3a10d4bd7e0e524e0b3b246a18cf03db01e363a1e6f865adcf48"
+      }
+    }
+  ]
+}

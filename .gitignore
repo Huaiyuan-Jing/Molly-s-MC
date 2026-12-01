@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+/dist/
+/data/
+/backups/
+/.env
+*.jar
+*.mrpack
