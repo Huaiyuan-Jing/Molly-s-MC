@@ -15,7 +15,7 @@ class ServerInstallerTests(unittest.TestCase):
         stable = server_mods(load_version("2.1.2"))
         self.assertEqual(len(stable), 33)
         self.assertEqual(server_mods(load_version("2.1.3-bridging")), stable)
-        self.assertNotIn("zergatul.freecam-2.3.2-neoforge.jar", [row["name"] for row in stable])
+        self.assertNotIn("zergatul.freecam-2.3.2-neoforge-1.21.jar", [row["name"] for row in stable])
 
     def test_downloads_only_server_mods_and_is_safe_to_repeat(self):
         from tools import install_server_mods as installer
@@ -77,12 +77,12 @@ class ServerInstallerTests(unittest.TestCase):
                     other.write_bytes(b"locked")
                     target.symlink_to(other)
                 else:
-                    target.write_bytes(b"local")
+                    target.write_bytes(b"forged")
                 with patch.object(installer, "urlopen", side_effect=AssertionError("unexpected download")):
                     with self.assertRaisesRegex(ValueError, r"existing\.jar"):
                         installer.install_mods(lock, data)
                 self.assertEqual(target.is_symlink(), symlink)
-                self.assertEqual(target.read_bytes(), b"locked" if symlink else b"local")
+                self.assertEqual(target.read_bytes(), b"locked" if symlink else b"forged")
 
     @staticmethod
     def row(name, payload, side):

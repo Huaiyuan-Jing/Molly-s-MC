@@ -14,7 +14,7 @@
    ```
 
 3. 编辑 `.env`。若接受 [Minecraft EULA](https://aka.ms/MinecraftEULA)，设置 `MC_EULA=TRUE`。填写实际的非 root `MC_UID`、`MC_GID`，以及 `MC_WHITELIST`（逗号分隔的 Minecraft Java 用户名）。默认仅绑定回环地址；要允许局域网客户端访问，把 `MC_BIND_IP` 换成宿主机的 LAN 地址，并检查防火墙。不要公开 RCON 或管理端口。
-4. 默认 `MC_DATA_DIR=./data` 时，从仓库根目录运行以下命令。如果修改了数据目录，这里也使用同一路径，并确保对应 UID/GID 能读写。
+4. 默认 `MC_DATA_DIR=./data` 时，从仓库根目录运行以下命令。如果要换目录，请用**仓库之外的绝对路径**，在 `.env` 和安装命令中填同一路径，并确保对应 UID/GID 能读写。Git 只自动忽略默认的 `./data`；不要把世界、日志和玩家数据放进仓库的其他目录。
 
    ```sh
    python3 tools/install_server_mods.py --data-dir ./data
