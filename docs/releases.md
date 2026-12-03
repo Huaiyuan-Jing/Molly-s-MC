@@ -2,13 +2,20 @@
 
 All releases use Minecraft 1.21.1, NeoForge 21.1.267, and Java 21. Downloads through `2.1.2` retain their original archive bytes.
 
+## v2.1.4 (release candidate)
+
+- [TacZ Unified 0.1.0-beta.1](https://www.curseforge.com/minecraft/mc-mods/tacz-unified/files/9824735), on both sides, adds Create recipes for TaCZ ammunition and firearms and includes a Sophisticated Backpacks ammo bridge. Create, backpack, and Jade support are enabled; JEI integration loads automatically when present. Unified's NPC firearm behavior and its optional Sable fallback are disabled. TaCZ's own Sable support is unchanged.
+- [Lithium 0.15.4](https://modrinth.com/mod/lithium/version/DDUrRVCA) is installed on both sides and [Sodium 0.8.13](https://modrinth.com/mod/sodium/version/uMOpc5uV) on the client only. Both use default settings. FerriteCore, Spark, and all other existing mods are unchanged.
+- For testing only, import `spore-industrial-survival-2.1.4-prism.mrpack` as a separate Prism instance and use it with an isolated `2.1.4` server.
+- **Release blocker:** On an isolated dedicated server, an empty TaCZ Glock did not reload with 36 matching rounds in a carried Diamond Backpack with a tier-2 stack upgrade and none in the player inventory. Adding one loose round allowed a reload: the server took that round and 16 from the backpack, leaving 20 in the backpack and loading 16 in the magazine plus one chambered. The client performs an ammunition check before sending a reload request; Sophisticated Backpacks keeps authoritative contents on the server. The one-round test is diagnostic only, not a fix.
+
 ## v2.1.3
 
-**Current stable client.** Adds Bridging Mod 2.6.2 and its dependency YACL 3.8.2 to the `2.1.2` client. Both are client-only; servers can continue running `2.1.2` without changes. For a fresh install, import `spore-industrial-survival-2.1.3-prism.mrpack` into Prism Launcher.
+**Current stable client.** Adds Bridging Mod 2.6.2 and its dependency YACL 3.8.2 to the `2.1.2` client. Both are client-only; the `2.1.3` client works with a `2.1.2` server.
 
 ## v2.1.2
 
-Adds Easy Villagers and client-side FreeCam. The [server deployment guide](server.md) uses this release's dependency lock by default.
+Adds Easy Villagers and client-side FreeCam.
 
 ## v2.1.1
 

@@ -2,6 +2,7 @@ import json
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 from zipfile import ZipFile
@@ -33,18 +34,18 @@ class PackTests(unittest.TestCase):
                     self.assertEqual(index["dependencies"], {"minecraft": "1.21.1", "neoforge": "21.1.267"})
 
     def test_repeat_build_is_byte_identical(self):
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "spore-industrial-survival-2.1.3-prism.mrpack"
-            for _ in range(2):
-                result = self.run_pack("2.1.3", "--output-dir", folder)
+        for version in ("2.1.3", "2.1.4"):
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as folder:
+                path = Path(folder) / f"spore-industrial-survival-{version}-prism.mrpack"
+                result = self.run_pack(version, "--output-dir", folder)
                 self.assertEqual(result.returncode, 0, result.stderr)
-                data = path.read_bytes()
-                if _ == 0:
-                    first = data
-            self.assertEqual(first, data)
-            with ZipFile(path) as archive:
-                index = json.loads(archive.read("modrinth.index.json"))
-            self.assertEqual(index["versionId"], "2.1.3")
+                first = path.read_bytes()
+                result = self.run_pack(version, "--output-dir", folder)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(first, path.read_bytes())
+                with ZipFile(path) as archive:
+                    index = json.loads(archive.read("modrinth.index.json"))
+                self.assertEqual(index["versionId"], version)
 
     def test_unknown_versions_and_unsupported_variant_are_rejected(self):
         for args in (("../2.1.2",), ("2.1.3-bridging",), ("2.1.2", "--variant", "manual")):
@@ -52,6 +53,41 @@ class PackTests(unittest.TestCase):
                 result = self.run_pack(*args)
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("invalid choice", result.stderr)
+
+    def test_214_prism_pack_preserves_client_mods_and_adds_only_planned_jars(self):
+        from tools.pack import client_index, load_version
+
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_pack("2.1.4", "--output-dir", folder)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with ZipFile(Path(folder) / "spore-industrial-survival-2.1.4-prism.mrpack") as archive:
+                index = json.loads(archive.read("modrinth.index.json"))
+        baseline = client_index(load_version("2.1.3"), "prism")
+        self.assertEqual(index["versionId"], "2.1.4")
+        self.assertEqual(index["dependencies"], baseline["dependencies"])
+        old = {row["path"]: row for row in baseline["files"]}
+        new = {row["path"]: row for row in index["files"]}
+        self.assertEqual({path: new[path] for path in old}, old)
+        self.assertEqual({path: new[path]["env"] for path in new.keys() - old.keys()}, {
+            "mods/tacz_unified_compat-0.1.0-beta.1.jar": {"client": "required", "server": "required"},
+            "mods/lithium-neoforge-0.15.4+mc1.21.1.jar": {"client": "required", "server": "required"},
+            "mods/sodium-neoforge-0.8.13+mc1.21.1.jar": {"client": "required", "server": "unsupported"},
+        })
+
+    def test_214_prism_pack_includes_unified_module_settings(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_pack("2.1.4", "--output-dir", folder)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            with ZipFile(Path(folder) / "spore-industrial-survival-2.1.4-prism.mrpack") as archive:
+                self.assertEqual(archive.namelist(), [
+                    "modrinth.index.json", "overrides/config/tacz_unified_compat-common.toml",
+                ])
+                config = tomllib.loads(archive.read(archive.namelist()[1]).decode())
+        self.assertEqual(config["modules"], {
+            "create": True, "sophisticated_backpacks": True, "jade": True,
+            "pillagers": False, "minecolonies": False, "mca": False,
+            "recruits": False, "millenaire": False, "aero": False,
+        })
 
     def test_lock_rejects_unsafe_or_inconsistent_dependency_rows(self):
         from tools.pack import load_lock

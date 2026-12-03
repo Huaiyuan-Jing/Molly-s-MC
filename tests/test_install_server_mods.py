@@ -17,6 +17,16 @@ class ServerInstallerTests(unittest.TestCase):
         self.assertEqual(server_mods(load_version("2.1.3")), stable)
         self.assertNotIn("zergatul.freecam-2.3.2-neoforge-1.21.jar", [row["name"] for row in stable])
 
+    def test_214_server_adds_unified_and_lithium_without_sodium(self):
+        from tools.install_server_mods import server_mods
+
+        old = {row["name"]: row for row in server_mods(load_version("2.1.2"))}
+        new = {row["name"]: row for row in server_mods(load_version("2.1.4"))}
+        self.assertEqual({name: new[name] for name in old}, old)
+        self.assertEqual(new.keys() - old.keys(), {
+            "tacz_unified_compat-0.1.0-beta.1.jar", "lithium-neoforge-0.15.4+mc1.21.1.jar",
+        })
+
     def test_downloads_only_server_mods_and_is_safe_to_repeat(self):
         from tools import install_server_mods as installer
 

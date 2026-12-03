@@ -12,7 +12,7 @@ if __package__:
 else:
     from pack import available_versions, load_version
 
-DEFAULT_VERSION = "2.1.2"
+DEFAULT_VERSION = "2.1.4"
 USER_AGENT = "MollysMC/1.0 (+https://github.com/Huaiyuan-Jing/Molly-s-MC)"
 
 

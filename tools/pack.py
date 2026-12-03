@@ -82,13 +82,20 @@ def client_index(lock: dict, variant: str) -> dict:
 
 def build_pack(lock: dict, variant: str, output_dir: Path) -> Path:
     index = client_index(lock, variant)
+    version = lock["versionId"]
+    entries = {"modrinth.index.json": (json.dumps(index, indent=2) + "\n").encode("utf-8")}
+    overrides = LOCKS / version / "overrides"
+    for source in sorted(overrides.rglob("*")):
+        if source.is_file():
+            entries[f"overrides/{source.relative_to(overrides).as_posix()}"] = source.read_bytes()
     output_dir.mkdir(parents=True, exist_ok=True)
-    path = output_dir / f"spore-industrial-survival-{lock['versionId']}-{variant}.mrpack"
-    info = ZipInfo("modrinth.index.json", (1980, 1, 1, 0, 0, 0))
-    info.create_system = 3
-    info.external_attr = 0o100644 << 16
+    path = output_dir / f"spore-industrial-survival-{version}-{variant}.mrpack"
     with ZipFile(path, "w") as archive:
-        archive.writestr(info, json.dumps(index, indent=2) + "\n", ZIP_DEFLATED, compresslevel=9)
+        for name, contents in entries.items():
+            info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            info.create_system = 3
+            info.external_attr = 0o100644 << 16
+            archive.writestr(info, contents, ZIP_DEFLATED, compresslevel=9)
     return path
 
 
