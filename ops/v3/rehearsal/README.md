@@ -4,7 +4,7 @@ This fixture observes real client shots. It does not inflict test damage. Instal
 
 Create the `v3meter` dummy objective; tag one connected shooter `v3_shooter` and one stationary target `v3_range`. Use a roofed, level range at 16 blocks with identical aim, magazine, chamber state and target on both versions. Before each trial, remove the previous target, equip the shooter and run `function v3meter:arm`. Fire from the client.
 
-Read `#ttk`, `#rounds`, `#hp`, `#fired` and `#active` from `v3meter`. The meter counts ticks from the first observed magazine decrement to the target's observed zero health. Multiple shots within a tick cannot be distinguished. `#rounds` measures magazine depletion to that observation, not confirmed hits. No recorded kill gives `#ttk=-1`; never interpret it as a zero-tick kill. Treat unloaded, missing, despawned or unrelated kills as invalid trials. A static target cannot test approach or evasion.
+Create `v3zk` with criterion `minecraft.killed:minecraft.zombie`. The fixture currently measures vanilla zombies only. Read `#ttk`, `#rounds`, `#hp`, `#fired` and `#active` from `v3meter`. The meter counts ticks from the first observed decrement of magazine plus chamber to an increase in the shooter's kill statistic, even if the victim is immediately removed. `#hp` is the last observable health, not evidence of survival. Multiple shots within a tick cannot be distinguished. `#rounds` measures ammunition consumed, not confirmed hits. No recorded kill gives `#ttk=-1`; never interpret it as a zero-tick kill. Treat unloaded, missing, despawned or unrelated kills as invalid trials. A static target cannot test approach or evasion.
 
 ## Ocean horde probe
 
