@@ -17,6 +17,15 @@
 - 存档 NBT：`keepInventory=true`、难度 2、世界第 220 天，已启用 `file/spore-qol`、`file/spore-v2-balance`。归档与隔离副本均为 `white-list=false`；不要根据仓库的自建模板推断生产白名单已开启。
 - 以上只验证 **v2.1.4 恢复**。不代表 v3 迁移、客户端登录、机器功能、战斗或多人性能通过。
 
+### Phase 1 初测：Inquisition
+
+使用[兼容矩阵](v3-mod-compatibility.md)中的 CF 9454841。加载器报告的内部版本为 5.0，不能仅凭文件名判断已安装文件。
+
+- 上游安装器在首次启动时报告 `Installed bundled spore config` 两次。按 TOML 键比较，生产与打包值有 63 项 startup、20 项 common 差异；两个原生区块加载开关均为 true，但两项地表放置行为由 true 变成 false。
+- 隔离生产副本首次加载前加入[保护数据包](../ops/v3/README.md)。启动日志 `Done (1.135s)`。控制台仍报告 9 个主世界强制区块，`commandModificationBlockLimit=32768`。这两个结果不能证明实体数量已有上限。
+- 首测有三个上游函数因可选模组不存在而解析失败。覆盖这三个函数并执行 `/reload` 后，日志的函数解析错误数为 0，控制台可执行 `inqui:wsp` 与 `inqui:chunkloader`。不需要为此安装额外模组。
+- 正常停止保护副本后，将两项地表放置恢复为 true，并设置 `automaticFinalitas=false`。再次启动日志 `Done (1.079s)`；从容器重新读取 TOML，两个地表选项与原生 Proto chunkloader 均为 true，`automaticFinalitas` 仍为 false。此结果只适用于相同 JAR 与其已生成的 config marker。
+
 ## 后续验收关卡
 
 | 阶段 | 通过所需证据 | 当前结果 |
