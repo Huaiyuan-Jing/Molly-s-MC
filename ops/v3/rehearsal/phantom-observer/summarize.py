@@ -53,8 +53,24 @@ def summarize(lines):
         }
 
 
+def flight_paths(lines):
+    """Publish heights/distances, not absolute player/base coordinates or runtime IDs."""
+    ids = {}
+    for line in lines:
+        if "PHOBS track " not in line:
+            continue
+        row = dict(item.split("=", 1) for item in line.split("PHOBS track ", 1)[1].split())
+        key, age = row["id"], int(row["age"])
+        if key not in ids and age <= 3:
+            ids[key] = len(ids) + 1
+        if key in ids:
+            yield {"phantom": ids[key], "age_ticks": age, "y": round(float(row["y"]), 2),
+                   "nearest_player_blocks": round(float(row["dist"]), 2),
+                   "target": row["target"], "line_of_sight": row["sight"], "hp": row["hp"]}
+
+
 if __name__ == "__main__":
-    rows = list(summarize(sys.stdin))
+    rows = list((flight_paths if sys.argv[1:] == ["--paths"] else summarize)(sys.stdin))
     if not rows:
         sys.exit("No newly created horde phantoms in input window")
     writer = csv.DictWriter(sys.stdout, fieldnames=rows[0], lineterminator="\n")
