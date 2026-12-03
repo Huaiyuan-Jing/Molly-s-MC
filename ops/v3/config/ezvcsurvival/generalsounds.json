@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "mobs": {
+    "minecraft:zombie": {"enabled": true, "speed": 1.0, "range": 20.0, "blocked_sounds": []},
+    "mutantszombies:crawler": {"enabled": true, "speed": 1.0, "range": 24.0, "blocked_sounds": []},
+    "undead_revamp2:thespitter": {"enabled": true, "speed": 1.0, "range": 16.0, "blocked_sounds": []}
+  },
+  "sounds": {
+    "tacz:gun": {"enabled": true, "speed_multiplier": 1.0, "range_multiplier": 1.0, "is_priority": false},
+    "minecraft:block.anvil.use": {"enabled": true, "speed_multiplier": 1.0, "range_multiplier": 0.5, "is_priority": false}
+  }
+}

@@ -33,6 +33,15 @@
 
 命令生成 `mutantszombies:crawler` 与 `undead_revamp2:thespitter` 成功，属性查询返回基础最大生命 6 和 8，清理命令返回 `Killed 2 entities`。未据此判定自然生成或 TTK 通过。启动后曾记录 3415 ms 的落后告警；测试主机当时运行多个候选实例，不作为生产性能结果。[五套候选尸潮](v3-difficulty.md)使用的 ID 均已与运行时注册表核对。
 
+Hordes 日志依次确认五张 `hordes:warfare_*` 表及 `hordes:default` 脚本加载。重启后读取配置：`enableMobInfection=false`、`spawnAmount=6`、`hordeSpawnMultiplier=1.0`、`hordeSpawnMax=24`。这不证明多人全服硬上限。
+
+### Phase 4 初测与开发包
+
+- 单独加入 In Control! 后启动 `Done (1.077s)`；随后加入 Voiceless Survival 和 Simple Voice Chat，启动 `Done (1.080s)`。两者为实际专服启动，不等于客户端已登录。
+- In Control! 保持真菌属性归属 Spore，仅对 Zombie Brute 在 finalize 时提高最大生命。旧规则下命令生成值为 100；新规则启动后同一实体类型实测 150。其他路径仍待验证，不得据此宣称 Hordes 也触发 finalize。
+- Voiceless 的生成配置包含 `tacz:gun`，不代表能捕获每种射击。实验配置只启用三类听者、枪声及铁砧声，重启重读确认 `tacz:gun.enabled=true`。Simple Voice Chat 生成配置为 `force_voice_chat=false`。
+- `packs/3.0.0-dev1.lock.json` 为内部客户端/服务端试装清单，沿用 v2.1.4 并锁定九个新增主件及依赖（合计 57 项）。客户端排除服务端专用的 In Control!。可运行 `python3 tools/pack.py 3.0.0-dev1` 生成链接清单；服务端演练另用 `ops/v3/config/` 和世界保护包。此构建不是 RC，不可用来直接升级生产服。
+
 ## 后续验收关卡
 
 | 阶段 | 通过所需证据 | 当前结果 |

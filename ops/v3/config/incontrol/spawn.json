@@ -1,0 +1,24 @@
+[
+  {
+    "when": "position",
+    "mob": "undead_revamp2:bomber",
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mod": "undead_revamp2",
+    "mincount": {"amount": 20, "mod": "undead_revamp2", "hostile": true},
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mod": "mutantszombies",
+    "mincount": {"amount": 16, "mod": "mutantszombies", "hostile": true},
+    "result": "deny"
+  },
+  {
+    "when": "finalize",
+    "mob": "mutantszombies:zombie_brute",
+    "healthmultiply": 1.5
+  }
+]
