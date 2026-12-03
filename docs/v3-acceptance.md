@@ -20,6 +20,28 @@
 - 以上只验证 **v2.1.4 恢复**。不代表 v3 迁移、客户端登录、机器功能、战斗或多人性能通过。
 - 隔离旧版服 UTC 19:56:06–20:27:04：一次启动、0 次重启、0 次玩家加入，结束时仍是 0/10 人。Spark 的 5 s、10 s、1 min、5 min、15 min TPS 均为 20.0；最后 100 tick 平均 1.9 ms，P50/P95/P99 为 1.7/3.8/4.7 ms。期间无 `Can't keep up!`，但有 7 条 WARN、16 条 LootDataType ERROR 及 1 条 Spark profiler ERROR，不应报告为零错误。测试主机还运行其他副本，不作为线上多人性能或 v3 验收数据。
 
+### dev1 迁移后回滚演练（23:18–23:20 UTC）
+
+只读目录查询确认 `mc-20261203T103701Z.tar` 是当时最新的生产定时归档。校验 SHA-256 后解包两份：先启动候选目录（44 个匹配锁定 JAR），保存并正常停止；再用新目录内的原始 `2.1.4` 文件回滚（35 个匹配锁定 JAR）。同用生产镜像摘要，均无宿主端口映射。两次都从 `world-v2` 启动并完成 `save-all flush`；旧版未打开已迁移的目录。
+
+候选和回滚副本各保留 **4/4 份字节相同的玩家数据、9 个原有强加载区块、原有 KeepInventory 和两个世界包**。候选还启用了 Inquisition 保护包，回滚无 Inquisition/Hordes 数据包。抽查的 467 个工业方块实体均保持原坐标和类型；74 个保险库库存、1 个 Tom’s 终端选定设置和 18 个自动交易器输入输出/交易字段均一致。这里只是保存数据回归；这两个回滚容器未做真实客户端工业操作。原有 `keepInventory=true` 是 dev1 回滚基线，不是新生存规则的目标。最终 RC 要用实际发行配置和最新归档重跑。
+
+### 生存规则改革基线（生产只读）
+
+最新归档有 **4 个常驻 OP（均等级 2）与 4 条白名单记录**。归档为 `survival`、`force-gamemode=false`、`difficulty=normal`、`pvp=false`、`online-mode=true`，`white-list` 与 `enforce-whitelist` 都为 `false`。实时 TrueNAS App 也显示正常难度、生存、在线认证、关闭 PvP，**已存在名单但当前未启用**。迁移须保留名单条目，并在隔离环境先验证启用后合法账号仍可连接。本次未修改线上权限或游戏规则。
+
+锁定包已含 Waystones 21.1.47、Xaero 小地图/世界地图、Open Parties and Claims、FTB Library 2101.1.40、TaCZ、Sophisticated Backpacks；未发现独立 Curios、FTB Essentials 或 Corpse。候选 FTB Essentials 2101.1.10 的 JAR 声明 FTB Library 最低 2101.1.4，FTB Ranks 可选；Corpse 1.1.22 的 JAR 声明支持 1.21.1 NeoForge，Jade 可选。现阶段只有文件与依赖声明核验，没有非 OP、尸体或剧情兼容性实测。
+
+四份玩家存档的模式为 3 生存、1 创造；四个原 OP 和四份存档 UUID 都在现有白名单内。海上基地已知 4 座炮台有创造弹药箱；按区块实际方块抽样另确认 1 个 Create 创造马达。后续先用实测 9 mm 工序及普通补弹验证有限供弹，再测可用动力及应力余量（如蒸汽动力或水轮）；两项均不在本次直接拆除，不将区域抽样当全服盘点。
+
+隔离候选加入两模组后，专服记录 `Done (2.339s)`，生成原生 `ftbessentials.snbt` 和 `corpse-server.toml`。候选文件已按生成的键写入仓库；开始以非 OP 的生存规则重启复测。尚无证据证明受伤会取消等待或 Finalitas 全部交通路径均受控。
+
+**非 OP 客户端初测（23:44–23:46 UTC）。** 在隔离副本写入 `server.properties` 后正常重启，读回 `gamemode=survival`、`force-gamemode=true`、`difficulty=hard`、`pvp=false`、`white-list=true`，`ops.json=[]`。原白名单中的认证客户端（含 Corpse）成功连接；服务端读到 `playerGameType=0`、Hard、`keepInventory=false`。未修改生产。
+
+- 允许：客户端成功设置一个 Home 并可列出；第二个返回 `ftbessentials.home.too_many`。从另一位置发起 `/home`，等待期间服务端仍记录原位置，约 11 秒后到达 Home。立即再次执行返回 `ftbessentials.teleport.on_cooldown`；配置为 120 秒，本轮未实测冷却满时恢复可用。
+- 拒绝：实际聊天执行 `minecraft:gamemode`、`minecraft:give`、`minecraft:tp`、`minecraft:function inqui:0_config` 和 `/back`、`/rtp`、`/warp` 都返回未知或不完整命令；服务端确认仍为生存且无用于探针的屏障物品。此清单是代表性样本，不等于所有别名及 GUI 都已验证。
+- 本次使用只有服务端安装 FTB Essentials 的配置：指令能执行，但提示显示语言键，不是友好文本。正式客户端发布前需处理或记录。没有据这组样本判定受伤取消、双方同意、Waystones/Finalitas、JEI/Waypoint 或尸体回收通过。
+
 ### Phase 1 初测：Inquisition
 
 使用[兼容矩阵](v3-mod-compatibility.md)中的 CF 9454841。加载器报告的内部版本为 5.0，不能仅凭文件名判断已安装文件。
@@ -151,6 +173,10 @@ Hordes 日志依次确认五张 `hordes:warfare_*` 表及 `hordes:default` 脚�
 认证客户端于 21:18:45 加入独立 `apocalypse-v3-soak` 副本，使用旁观模式保持世界推进。未将此前空服停留在 `20710507` 的时间计入。21:19:23 的预检读到 `gametime=20711281`，21:19:27 再读为 `20711363`（约 4.12 秒推进 82 tick）。第二次读数为新起点：1 人在线，100 tick 窗口均值 9.6 MSPT，P95 13.0 ms，容器重启计数 0。
 
 本轮计划从新起点采集 24 个五分钟区间，逐窗口记录实际游戏时间增量、在线数、窗口均值及 P95、容器 ID、启动时间是否一致及重启数。MSPT 描述采样当时最近 100 tick，不是整个五分钟的平均值。两小时结论待终点核实断线、持续推进及累计 tick；本轮不代表多人操作负载。
+
+**终点复核：** 23:19:27 UTC，单人活跃计时 **7200.23 秒**，世界从 `20711363` 推进至 `20855326`（143,963 tick，约 19.99 TPS）。24 个五分钟区间都有推进（每段 5959–6003 tick），25 次采样均 1 人在线、同一容器启动标识、0 次重启；区间日志无离线记录。百 tick 窗口均值范围 6.2–49.5 MSPT、中位数 7.8；最高窗口 P95 59.5 ms。一次 `Can't keep up!`（2043 ms / 40 tick）。
+
+运行持续性已确认，但并非无错误：115 条 `EntityStorage` 错误均为 `minecraft:arrow` 写入空 `ItemStack`（`AbstractArrow.addAdditionalSaveData`），相应箭实体未能保存。另一个 `2.1.4` 对照副本也记录了同一异常（全日志 79 条，负载和时长不同，不能比较发生率），故不能把它归为 Inquisition 新回归，也不能推断具体责任模组。这一轮是单个认证旁观客户端保持世界活跃，不是两小时持续战斗或自动化工厂满载。
 
 ### 自然真菌袭击的观察条件
 

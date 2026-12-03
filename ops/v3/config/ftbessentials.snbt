@@ -1,0 +1,63 @@
+{
+	register_alias_as_well_as_namespace: false
+	register_to_namespace: false
+	admin: {
+		extinguish: { enabled: false }
+		feed: { enabled: false }
+		fly: { enabled: false }
+		god: { enabled: false }
+		heal: { enabled: false }
+		invsee: { enabled: false }
+		kit: { enabled: false }
+		mute: { enabled: false }
+		speed: { enabled: false }
+		tp_offline: { enabled: false }
+	}
+	integration: {
+		team_bases_spawn_override: false
+	}
+	misc: {
+		anvil: { enabled: false }
+		crafting: { enabled: false }
+		enderchest: { enabled: false }
+		hat: { enabled: false }
+		kickme: { enabled: false }
+		leaderboard: { enabled: false }
+		near: { enabled: false }
+		nick: { enabled: false }
+		rec: { enabled: false }
+		smithing: { enabled: false }
+		stonecutter: { enabled: false }
+		trashcan: { enabled: false }
+	}
+	teleportation: {
+		admins_exempt_dimension_blacklists: false
+		back: { enabled: false }
+		blacklists: {
+			from: ["inqui:finalitas", "inqui:dream"]
+			to: ["inqui:finalitas", "inqui:dream"]
+		}
+		home: {
+			enabled: true
+			max: 1
+			warmup: 10
+			cooldown: 120
+		}
+		jump: { enabled: false }
+		playerspawn: { enabled: false }
+		rtp: { enabled: false }
+		spawn: {
+			enabled: true
+			warmup: 10
+			cooldown: 120
+		}
+		tpa: {
+			enabled: true
+			warmup: 10
+			cooldown: 60
+		}
+		tpl: { enabled: false }
+		tpx: { enabled: false }
+		warp: { enabled: false }
+	}
+}

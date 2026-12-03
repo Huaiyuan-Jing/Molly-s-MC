@@ -15,6 +15,13 @@
 
 待所有强制项通过并有可恢复的匹配版本后，公布兼容性与停机时间，确认无人进行关键操作。保存并正常停止生产 App；创建最终离线备份并校验。分开保留旧镜像或摘要、App 配置、服务端发布文件与完整旧世界。使用经过验收的同一批文件切换，保持现有转发、权限及内存限额。启动后先完成连接、库存、存储、生产线与防御设施快检，再恢复游玩。
 
+### 生存规则切换（待验收，不用于 dev1 生产部署）
+
+- 保留并先核对白名单中的实际玩家，再启用白名单；当前生产有名单但服务端未启用。保留 `online-mode=true`。在 TrueNAS App 环境变量与生成的 `server.properties` 两处核对 `gamemode=survival`、`force-gamemode=true`、`difficulty=hard`、`pvp=false`，避免重启时被旧模板覆盖。强制默认模式使离线玩家在下次连接时进入生存，不必离线改写玩家 NBT。
+- 权限切换前备份 `ops.json` 与 `whitelist.json`（不进 Git）；移除常驻 OP，通过控制台维护。临时 OP 必须记录目的并在结束后撤销。正常游玩不得借维护权限生成物品；仅在确认 Bug、核实损失与排除重复后补偿。
+- FTB Essentials 的实际生效文件为 `/data/config/ftbessentials.snbt`，不是旧 `world-v2/serverconfig` 占位文件。使用 [候选配置](../ops/v3/config/ftbessentials.snbt)；Waystones 配置分别验证经验费用、原生冷却与剧情维度进出。保留现有数据、石碑激活、地图目录与认领，不用重建客户端实例代替迁移。
+- Corpse 的服务端配置为 `/data/config/corpse-server.toml`。在隔离副本完成死亡、重启与回收测试前，不在生产关闭 `keepInventory`。成功切换后用 `gamerule keepInventory false` 并保存世界，重启读回。回滚须同时恢复旧版本程序、配置、名单、游戏规则和同一恢复点的世界，不能只把 `keepInventory` 改回去后沿用新存档。
+
 ## Finalitas 与长期存档
 
 服务器采用原生单次战役，关闭自动入场，不关闭真菌扩张、进化、Proto 试炼或 Eclipse。玩家可一直留在终局前。腐化自然上限为 396/400（99%）；在 `automaticFinalitas=false` 下，**有效供奉结算后的腐化分数为 396，且 `fin_lock` 未锁定时**仍可启动最终剧情。不要把接近上限后的供奉当成普通补给操作。
