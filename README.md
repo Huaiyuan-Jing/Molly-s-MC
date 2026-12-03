@@ -28,7 +28,7 @@ python3 -m unittest discover -s tests -v
 
 - `2.1.4` is a local test candidate, not a public-server update. See the [release history](docs/releases.md#v214-release-candidate) for the configured features.
 - `packs/<version>.lock.json` pins download URLs, install sides, file sizes, and hashes. Client builds exclude server-only mods, and the server installer excludes client-only mods.
-- `packs/<version>/overrides/` contains any version-specific files copied into the Prism instance at import.
+- `packs/<version>/overrides/` contains shared configuration copied into the Prism instance at import. `packs/<version>/server-overrides/` contains dedicated-server-only settings.
 - Release files are named `spore-industrial-survival-<version>-<variant>.mrpack`. The default variant is `prism`. Only `1.0.0` has a `manual` variant, which requires two additional downloads. Builds go to `dist/` unless you pass `--output-dir`.
 - Repeated builds with the same lock and toolchain produce the same ZIP. Historical release archives through `2.1.2` retain their original bytes; rebuilding one may yield the same manifest but a different ZIP checksum.
 - Use a `v<version>` tag for each GitHub release and upload the `.mrpack` and `SHA256SUMS`. Do not commit generated packages to Git.

@@ -81,13 +81,19 @@ class PackTests(unittest.TestCase):
             with ZipFile(Path(folder) / "spore-industrial-survival-2.1.4-prism.mrpack") as archive:
                 self.assertEqual(archive.namelist(), [
                     "modrinth.index.json", "overrides/config/tacz_unified_compat-common.toml",
+                    "server-overrides/config/lithium.properties",
                 ])
                 config = tomllib.loads(archive.read(archive.namelist()[1]).decode())
+                lithium = archive.read("server-overrides/config/lithium.properties").decode()
         self.assertEqual(config["modules"], {
             "create": True, "sophisticated_backpacks": False, "jade": True,
             "pillagers": False, "minecolonies": False, "mca": False,
             "recruits": False, "millenaire": False, "aero": False,
         })
+        self.assertEqual(
+            [line for line in lithium.splitlines() if line and not line.startswith("#")],
+            ["mixin.chunk.entity_class_groups=false"],
+        )
 
     def test_lock_rejects_unsafe_or_inconsistent_dependency_rows(self):
         from tools.pack import load_lock

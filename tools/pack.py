@@ -84,10 +84,11 @@ def build_pack(lock: dict, variant: str, output_dir: Path) -> Path:
     index = client_index(lock, variant)
     version = lock["versionId"]
     entries = {"modrinth.index.json": (json.dumps(index, indent=2) + "\n").encode("utf-8")}
-    overrides = LOCKS / version / "overrides"
-    for source in sorted(overrides.rglob("*")):
-        if source.is_file():
-            entries[f"overrides/{source.relative_to(overrides).as_posix()}"] = source.read_bytes()
+    for scope in ("overrides", "server-overrides"):
+        overrides = LOCKS / version / scope
+        for source in sorted(overrides.rglob("*")):
+            if source.is_file():
+                entries[f"{scope}/{source.relative_to(overrides).as_posix()}"] = source.read_bytes()
     output_dir.mkdir(parents=True, exist_ok=True)
     path = output_dir / f"spore-industrial-survival-{version}-{variant}.mrpack"
     with ZipFile(path, "w") as archive:

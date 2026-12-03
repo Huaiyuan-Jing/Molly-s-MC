@@ -22,6 +22,7 @@ These instructions create a **new world**. The default `2.1.4` server lock insta
    python3 tools/install_server_mods.py --data-dir ./data
    mkdir -p ./data/config
    cp -n packs/2.1.4/overrides/config/tacz_unified_compat-common.toml ./data/config/
+   cp -n packs/2.1.4/server-overrides/config/lithium.properties ./data/config/
    docker compose config --quiet
    docker compose up -d
    docker compose logs -f minecraft
@@ -32,7 +33,7 @@ These instructions create a **new world**. The default `2.1.4` server lock insta
 ## TrueNAS SCALE (Custom App via YAML)
 
 1. Create a dedicated dataset and note the absolute path to its empty data directory, for example `/mnt/YOUR_POOL/molly-mc/data`. Give the intended container UID/GID read and write access, and make sure the mount's ACL permits directory traversal.
-2. On a machine with Python 3.11 or later and access to that dataset, install the locked mods and copy the Unified configuration as shown in the Compose instructions, substituting the dataset's data path for `./data`. Alternatively, stage them in an **empty directory** on another machine and copy both `mods/` and `config/` to the dataset. Do not use an existing production dataset for the first test.
+2. On a machine with Python 3.11 or later and access to that dataset, install the locked mods and copy the Unified and server-side Lithium configurations as shown in the Compose instructions, substituting the dataset's data path for `./data`. Alternatively, stage them in an **empty directory** on another machine and copy both `mods/` and `config/` to the dataset. Do not use an existing production dataset for the first test.
 3. In Apps, select **Install via YAML** and create a Custom App. The menu name may vary by SCALE version. Paste `compose.yaml` and replace every `${VARIABLE:-default}` with an explicit value: use an absolute `volumes.source` path, set `UID` and `GID` to the IDs allowed on the dataset, set `ports` to the intended bind address (for example `"<NAS_LAN_IP>:25565:25565/tcp"` with the placeholder replaced), and set the whitelist. Set `EULA` to `"TRUE"` only after accepting it. TrueNAS does not use the `.env` file in your local checkout.
 4. Deploy the app, check the logs, and test a first login with a whitelisted account. The repository does not configure public forwarding, tunnels, or scheduled backups.
 
@@ -40,4 +41,4 @@ These instructions create a **new world**. The default `2.1.4` server lock insta
 
 Use `docker compose stop minecraft` for Docker Compose, or stop the app from the TrueNAS Apps interface. Back up the entire data directory while the server is stopped. Before upgrading, take an offline snapshot and test on a separate copy. The installer does not remove old JARs, so do not use it for in-place upgrades or downgrades. Do not open an upgraded world with an older pack version.
 
-For a verified `2.1.2` server, the `2.1.4` server lock adds only TacZ Unified and Lithium. Stage the new JARs from that lock and the Unified TOML above; preserve all other production files. If Unified already has a configuration, merge the `[modules]` settings instead of replacing unrelated values. Do not install Shod's Create and TacZ Bridge or Sophisticated Tactical Backpacks alongside Unified. Leave the existing TaCZ `EnableSableCompat` setting unchanged.
+For a verified `2.1.2` server, the `2.1.4` server lock adds only TacZ Unified and Lithium. Stage the new JARs from that lock and both configuration files above; preserve all other production files. If either configuration already exists, merge the settings instead of replacing unrelated values. The server-only Lithium setting prevents a dedicated-server crash when existing TaCZ Turrets tick. Do not install Shod's Create and TacZ Bridge or Sophisticated Tactical Backpacks alongside Unified. Leave the existing TaCZ `EnableSableCompat` setting unchanged.
