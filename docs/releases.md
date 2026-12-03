@@ -9,6 +9,7 @@ All releases use Minecraft 1.21.1, NeoForge 21.1.267, and Java 21. Downloads thr
 - For testing only, import `spore-industrial-survival-2.1.4-prism.mrpack` as a separate Prism instance and use it with an isolated `2.1.4` server.
 - **Backpack ammo:** In the original candidate, the client did not start reloading when all matching rounds were in a backpack. With the bridge disabled, reloads use the normal player inventory. The Sophisticated Backpacks Refill Upgrade is a separate feature that moves matching items into the player inventory before TaCZ uses them.
 - **Rehearsal:** A Create press produced six 9 mm casings, a crafter made six TaCZ rounds from them, and the Glock loaded all six. The dedicated server opened a restored production save and restarted after a flush; the four existing player data files were byte-identical afterward. Production was not upgraded.
+- **Server load test (direct backpack ammo disabled):** Two 45-second Spark runs per version, in baseline–candidate–candidate–baseline order, on copies of the same local world. The fixture added 640 AI mobs, 32 powered Create fans, and 32 powered presses; Spark saw 777–778 total entities, 929 loaded chunks, and no players. Both versions held 20.00 TPS. Spark's median MSPT was 10.35–10.86 on `2.1.2` and 5.53–5.70 on the candidate. Across eight 100-tick `/tick query` windows per version, the median p95 fell from 14.3 to 8.4 ms and the median p99 from 22.7 to 16.1 ms. This is a synthetic local test, not a production capacity benchmark.
 
 ## v2.1.3
 
