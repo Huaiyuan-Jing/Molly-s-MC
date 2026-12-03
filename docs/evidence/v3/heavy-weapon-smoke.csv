@@ -1,0 +1,7 @@
+entity,gun,before_hp,after_hp,rounds_consumed_in_window,shooter_credited_kills
+mutantszombies:zombie_brute,m4a1,100,51.151196,21,0
+mutantszombies:zombie_brute,m107,100,,8,1
+spore:hevoker,m4a1,80,2.6975913,24,0
+spore:hevoker,m107,80,1,8,0
+spore:stahl,m4a1,197,67.707306,24,0
+spore:stahl,m107,200,,8,1

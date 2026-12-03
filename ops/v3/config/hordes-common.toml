@@ -7,6 +7,9 @@ aggressiveZombieHorses = false
 zombiePiglinsHostile = false
 
 ["Horde Event"]
+# Population settings are shared across stages. Select I–V in the native
+# script; do not derive the migration stage from accumulated play time.
+# The spawn maximum is per event, not a server-wide entity cap.
 enableHordeEvent = true
 hordesCommandOnly = false
 spawnAmount = 6
