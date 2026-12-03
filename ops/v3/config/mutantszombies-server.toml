@@ -1,0 +1,5 @@
+mutantBrutesSpawnNaturally = false
+rottenMutantSpawnNaturally = false
+spittersBreakLogsAndLeavesAroundThem = false
+zombieBrutesBreakLogsAndLeavesAroundThem = false
+mutantBrutesBreakLogsAndLeavesAroundThem = false

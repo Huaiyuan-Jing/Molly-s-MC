@@ -1,0 +1,30 @@
+[Misc]
+zombiesBurn = true
+skeletonsBurn = true
+zombieVillagersCanBeCured = true
+piglinsHoglinsConvert = true
+aggressiveZombieHorses = false
+zombiePiglinsHostile = false
+
+["Horde Event"]
+enableHordeEvent = true
+hordesCommandOnly = false
+spawnAmount = 6
+hordeSpawnMultiplier = 1.0
+hordeSpawnDuration = 2400
+hordeSpawnInterval = 600
+hordeSpawnDays = 7
+hordeSpawnVariation = 0
+hordeSpawnMax = 24
+hordeMultiplayerScaling = 0.5
+hordeEventByPlayerTime = true
+pauseEventServer = true
+hordeSpawnDistance = 64.0
+
+[Infection]
+enableMobInfection = false
+infectPlayers = false
+
+["Zombie Players"]
+zombieGraves = false
+zombiePlayersStoreItems = false

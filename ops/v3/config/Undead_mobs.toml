@@ -1,0 +1,14 @@
+[pregnantbabies]
+"Maximum numbers of summonings pregnant can spawn" = 3.0
+
+[hunter]
+"Allows hunter to destroy fence or doors" = false
+
+[bomber]
+"Bomber explosion in block area" = 0.0
+
+["Big sucker"]
+"How many suckers spawn per Big Sucker?" = 2.0
+
+["The Dungeon"]
+"Enable or Disabling dungeons" = false

@@ -25,6 +25,13 @@
 - 隔离生产副本首次加载前加入[保护数据包](../ops/v3/README.md)。启动日志 `Done (1.135s)`。控制台仍报告 9 个主世界强制区块，`commandModificationBlockLimit=32768`。这两个结果不能证明实体数量已有上限。
 - 首测有三个上游函数因可选模组不存在而解析失败。覆盖这三个函数并执行 `/reload` 后，日志的函数解析错误数为 0，控制台可执行 `inqui:wsp` 与 `inqui:chunkloader`。不需要为此安装额外模组。
 - 正常停止保护副本后，将两项地表放置恢复为 true，并设置 `automaticFinalitas=false`。再次启动日志 `Done (1.079s)`；从容器重新读取 TOML，两个地表选项与原生 Proto chunkloader 均为 true，`automaticFinalitas` 仍为 false。此结果只适用于相同 JAR 与其已生成的 config marker。
+- 不加保护的独立对照中，新世界及迁移世界分别报告 `Done (4.600s)` 和 `Done (1.099s)`。两者均实测到 196 个主世界强制加载区块、方块修改上限 999999999；迁移前是 9 个区块。这验证了保护数据包的必要性。
+
+### Phase 2–3 兼容性冒烟测试
+
+在同一生产副本依次安装 Undead Revamped + GeckoLib、Mutants and Zombies、The Hordes + Atlas Lib；每次独立启动成功（分别为 1.121 s、1.138 s、1.065 s）。NeoForge 实体注册表包含 53 个 `undead_revamp2` ID 和 8 个 `mutantszombies` ID，包含投射物和辅助实体，不能把 61 个 ID 当成 61 种敌人。
+
+命令生成 `mutantszombies:crawler` 与 `undead_revamp2:thespitter` 成功，属性查询返回基础最大生命 6 和 8，清理命令返回 `Killed 2 entities`。未据此判定自然生成或 TTK 通过。启动后曾记录 3415 ms 的落后告警；测试主机当时运行多个候选实例，不作为生产性能结果。[五套候选尸潮](v3-difficulty.md)使用的 ID 均已与运行时注册表核对。
 
 ## 后续验收关卡
 
