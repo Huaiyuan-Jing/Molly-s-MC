@@ -151,3 +151,7 @@ Hordes 日志依次确认五张 `hordes:warfare_*` 表及 `hordes:default` 脚�
 22:50–22:51 UTC，只读检查同一副本：1 人在线，`!finale raids=0`、`!finale no_ordeal=0`、`!finale proto=3`，当时主世界已加载实体中没有 `spore:proto`。这里的 `3` 是计分值，不是三个已加载的 Proto。
 
 锁定的 Inquisition 5.1 有两条不同路径：`tick/proto_timers.mcfunction` 在 Proto 的 `proto_scamp_raid=864000` 时调用 Dawn 预告，`calls/ordeal1.mcfunction` 在未禁用时再预约 300 秒后的后续函数。`tick/rednight.mcfunction` 中，十龄菌丘的 `judment` 仅在 `!finale proto` 为 `275..` 或 `-999..-101` 时递增，达到 `864000` 且未禁用袭击才调用 Eclipse。当前采样没有满足这些起始条件；不能把此次旁观稳定性试验算作自然袭击验收。未更改计分、未手动发起袭击。
+
+**原生单次战役配置回归（独立迁移副本，UTC 23:06）。** 正常停服重启后，实际 TOML 为 `automaticFinalitas=false`、`ordealsEnabled=true`、`calamityRaids=true`，运行时分别读到 `auto_finalitas=0`、`no_ordeal=0`、`raids=0`。在该副本暂设腐化为 400，并执行原生周期函数 `inqui:proto_count1`，读回 396；未进入 `the_end≥1` 或 `finalitas=1`，随后恢复原先未设的腐化分数。这是自动分支的边界测试，不是自然推进测试。
+
+锁定 JAR 的供奉脚本仍在 `auto_finalitas=0`、结算时 `proto=396` 且 `fin_lock` 非 1 时调用 `gifts/begin_finale`。现有装机保护包未覆盖供奉、战斗或结局函数。本轮静态核对入口，不执行献祭或进入结局。The Hordes 在同一配置下重启后加载了 `warfare_ii` 及海洋表；此前同配置副本也有实际生成与接敌记录。不能据此将真菌自然扩张、进化及自然袭击，或通关后的长期负载判为通过。

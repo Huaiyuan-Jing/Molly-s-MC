@@ -7,3 +7,16 @@ The upstream load tag runs `inqui:chunkloader` at boot. Its function clears all 
 On the production copy, verify `datapack list enabled`, `forceload query` and `gamerule commandModificationBlockLimit` immediately after startup and again after five minutes. Compare against the **same save before migration**, not a universal target chunk count. This guard does not cap all Spore entities or guarantee that every other upstream function is safe.
 
 Inquisition also installs two bundled Spore configuration files on first boot. In the reviewed archive both `Should a calamity load chunks?` and `Should the hivemind generate a chunkloader at its location?` remain true. However, both surface-placement options change from true to false. Retain the original files offline; reconcile these keys and verify they survive a second startup before adopting a profile.
+
+## Native single-campaign profile
+
+In the generated `/data/config/spore-inquisition-server.toml`, set these values in the existing `[toggles]` section while stopped. Merge the keys; do not replace unrelated settings or add a duplicate section.
+
+```toml
+[toggles]
+automaticFinalitas = false
+ordealsEnabled = true
+calamityRaids = true
+```
+
+After restart, verify the TOML and `!finale` scores `auto_finalitas=0`, `no_ordeal=0`, and `raids=0`. The last two scores are inverted (zero means enabled). This disables only **automatic entry**. Natural corruption caps at 396/400; a valid offering resolved at the cap can still begin Finalitas. Do not test the offering on the production world. See the [administrator guide](../../docs/v3-upgrade.md#finalitas-与长期存档).
