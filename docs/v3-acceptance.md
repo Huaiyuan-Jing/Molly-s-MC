@@ -41,6 +41,7 @@ Hordes 日志依次确认五张 `hordes:warfare_*` 表及 `hordes:default` 脚�
 - In Control! 保持真菌属性归属 Spore，仅对 Zombie Brute 在 finalize 时提高最大生命。旧规则下命令生成值为 100；新规则启动后同一实体类型实测 150。其他路径仍待验证，不得据此宣称 Hordes 也触发 finalize。
 - Voiceless 的生成配置包含 `tacz:gun`，不代表能捕获每种射击。实验配置只启用三类听者、枪声及铁砧声，重启重读确认 `tacz:gun.enabled=true`。Simple Voice Chat 生成配置为 `force_voice_chat=false`。
 - `packs/3.0.0-dev1.lock.json` 为内部客户端/服务端试装清单，沿用 v2.1.4 并锁定九个新增主件及依赖（合计 57 项）。客户端排除服务端专用的 In Control!。可运行 `python3 tools/pack.py 3.0.0-dev1` 生成链接清单；服务端演练另用 `ops/v3/config/` 和世界保护包。此构建不是 RC，不可用来直接升级生产服。
+- 隔离 Prism 实例通过本机回环转发登录迁移副本。服务端记录 `joined the game`，未要求麦克风或映射语音 UDP 端口。首次命令触发阶段 II 后，Hordes 同时按第 0 天和玩家第 145 天解析相同五种候选，副本存档 `hordes.dat` 出现一条事件记录：`timer=1285`、`spawnAmount=6`。这证明**有客户端时可以启动事件**，不是七天自然触发或多人测试。初次采样玩家约在 Y=77，还不是 Y=90 平台接敌验证。
 
 ## 后续验收关卡
 
