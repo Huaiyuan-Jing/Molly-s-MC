@@ -4,9 +4,9 @@ A modpack for Minecraft **1.21.1**, NeoForge **21.1.267**, and Java **21**, with
 
 ## Install the modpack
 
-1. Download `spore-industrial-survival-2.1.3-prism.mrpack` from the [latest release](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/latest).
+1. Download `spore-industrial-survival-2.1.4-prism.mrpack` from the [latest release](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/latest).
 2. In **Prism Launcher → Add Instance → Import**, select the `.mrpack` and set the instance to **Java 21**. Prism may ask you to confirm downloads from CurseForge and FTB. Verify that the pack came from the release above before proceeding.
-3. Open **Multiplayer → Add Server** from the Minecraft main menu and enter `130.131.17.129:25565` to join the public Molly's MC server. The `2.1.3` client works with the `2.1.2` server; do not install Bridging Mod on the server.
+3. Open **Multiplayer → Add Server** from the Minecraft main menu and enter `130.131.17.129:25565` to join the public Molly's MC server. Use the `2.1.4` client with the `2.1.4` server.
 
 The `.mrpack` files contain download manifests and may include pack configuration, but no mod JARs. If a download fails, check access to Modrinth, CurseForge, and FTB instead of substituting a different mod version. See the [release history and v1 manual dependencies](docs/releases.md) or [all GitHub releases](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases).
 
@@ -26,7 +26,6 @@ python3 tools/pack.py 1.0.0 --variant manual
 python3 -m unittest discover -s tests -v
 ```
 
-- `2.1.4` is a local test candidate, not a public-server update. See the [release history](docs/releases.md#v214-release-candidate) for the configured features.
 - `packs/<version>.lock.json` pins download URLs, install sides, file sizes, and hashes. Client builds exclude server-only mods, and the server installer excludes client-only mods.
 - `packs/<version>/overrides/` contains shared configuration copied into the Prism instance at import. `packs/<version>/server-overrides/` contains dedicated-server-only settings.
 - Release files are named `spore-industrial-survival-<version>-<variant>.mrpack`. The default variant is `prism`. Only `1.0.0` has a `manual` variant, which requires two additional downloads. Builds go to `dist/` unless you pass `--output-dir`.
