@@ -1,3 +1,8 @@
 [
-  {"function": "hordes:set_spawntable", "value": ["hordes:warfare_ii"], "conditions": []}
+  {"function": "hordes:set_spawntable", "value": ["hordes:warfare_ii"], "conditions": []},
+  {
+    "function": "hordes:set_spawntable",
+    "value": ["hordes:warfare_ii_ocean"],
+    "conditions": [{"name": "hordes:biome", "value": "#minecraft:is_ocean"}]
+  }
 ]
