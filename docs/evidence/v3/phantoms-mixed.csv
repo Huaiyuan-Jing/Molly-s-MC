@@ -1,0 +1,10 @@
+phantom,samples,first_y,min_y,max_y,min_player_distance,last_age_ticks,first_player_target_age,first_player_target_y,sight_samples,targets,incoming_damage,player_hits,death_source,death_owner,removal
+1,69,63.5,63.49,99.42,1.43,330,145,65.5,39,minecraft:player=34;none=35,explosion.player:tacz:bullet:tacz_turrets:turret=1;tacz.bullet:tacz:bullet:tacz_turrets:turret=1;thorns:minecraft:phantom:minecraft:phantom=1,1,tacz.bullet,tacz_turrets:turret,KILLED
+2,35,63.5,63.49,65.2,26.77,160,145,63.93,5,minecraft:player=4;none=31,tacz.bullet:tacz:bullet:tacz_turrets:turret=1,0,tacz.bullet,tacz_turrets:turret,KILLED
+3,48,63.5,63.49,87.23,12.17,225,145,63.8,17,minecraft:player=17;none=31,explosion.player:tacz:bullet:tacz_turrets:turret=1;tacz.bullet:tacz:bullet:tacz_turrets:turret=1,0,tacz.bullet,tacz_turrets:turret,KILLED
+4,32,63.5,63.5,79.14,27.22,145,20,63.78,32,minecraft:player=26;none=6,tacz.bullet:tacz:bullet:tacz_turrets:turret=1,0,tacz.bullet,tacz_turrets:turret,KILLED
+5,58,63.5,63.5,111.05,1.96,275,3,63.53,58,minecraft:player=52;none=6,tacz.bullet:tacz:bullet:tacz_turrets:turret=1;thorns:minecraft:phantom:minecraft:phantom=1,1,tacz.bullet,tacz_turrets:turret,KILLED
+6,41,63.5,63.5,75.94,44.25,190,45,63.6,41,minecraft:player=30;none=11,tacz.bullet:tacz:bullet:tacz_turrets:turret=1,0,tacz.bullet,tacz_turrets:turret,KILLED
+7,22,63.5,63.5,81.2,49.92,95,3,63.53,22,minecraft:player=19;none=3,explosion.player:tacz:bullet:tacz_turrets:turret=1;tacz.bullet:tacz:bullet:tacz_turrets:turret=1,0,tacz.bullet,tacz_turrets:turret,KILLED
+8,14,63.5,63.5,66.55,64.94,55,5,63.59,14,minecraft:player=11;none=3,tacz.bullet:tacz:bullet:tacz_turrets:turret=1,0,tacz.bullet,tacz_turrets:turret,KILLED
+9,36,63.5,63.5,92.84,1.44,165,2,63.53,36,minecraft:player=34;none=2,explosion.player:tacz:bullet:tacz_turrets:turret=1;thorns:minecraft:phantom:minecraft:phantom=1,1,thorns,minecraft:phantom,KILLED
