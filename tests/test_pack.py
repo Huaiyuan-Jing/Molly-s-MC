@@ -84,7 +84,7 @@ class PackTests(unittest.TestCase):
                 ])
                 config = tomllib.loads(archive.read(archive.namelist()[1]).decode())
         self.assertEqual(config["modules"], {
-            "create": True, "sophisticated_backpacks": True, "jade": True,
+            "create": True, "sophisticated_backpacks": False, "jade": True,
             "pillagers": False, "minecolonies": False, "mca": False,
             "recruits": False, "millenaire": False, "aero": False,
         })

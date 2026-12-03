@@ -26,7 +26,7 @@ python3 tools/pack.py 1.0.0 --variant manual
 python3 -m unittest discover -s tests -v
 ```
 
-- `2.1.4` is a local test candidate, not a public-server update. See the [release history](docs/releases.md#v214-release-candidate) for the release blocker.
+- `2.1.4` is a local test candidate, not a public-server update. See the [release history](docs/releases.md#v214-release-candidate) for the configured features.
 - `packs/<version>.lock.json` pins download URLs, install sides, file sizes, and hashes. Client builds exclude server-only mods, and the server installer excludes client-only mods.
 - `packs/<version>/overrides/` contains any version-specific files copied into the Prism instance at import.
 - Release files are named `spore-industrial-survival-<version>-<variant>.mrpack`. The default variant is `prism`. Only `1.0.0` has a `manual` variant, which requires two additional downloads. Builds go to `dist/` unless you pass `--output-dir`.

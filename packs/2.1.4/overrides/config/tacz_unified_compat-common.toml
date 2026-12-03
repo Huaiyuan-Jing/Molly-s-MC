@@ -1,6 +1,6 @@
 [modules]
 create = true
-sophisticated_backpacks = true
+sophisticated_backpacks = false
 jade = true
 pillagers = false
 minecolonies = false

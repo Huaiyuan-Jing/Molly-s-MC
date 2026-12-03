@@ -2,7 +2,7 @@
 
 These instructions create a **new world**. The default `2.1.4` server lock installs **35 JARs** for Minecraft **1.21.1** and NeoForge **21.1.267**. The pinned container image includes Java 21. Players should import the `2.1.4` client pack into Prism. Sodium, Bridging Mod, and Bridging Mod's dependency are client-only. The template does not include the original server's world, quest book, data packs, balance tweaks, or player settings.
 
-**Candidate only:** Follow these `2.1.4` instructions on an isolated test server until the [reload blocker](releases.md#v214-release-candidate) is resolved. For a stable self-hosted server use the [`v2.1.3` guide](https://github.com/Huaiyuan-Jing/Molly-s-MC/blob/v2.1.3/docs/server.md).
+**Candidate only:** Follow these `2.1.4` instructions on an isolated test server. For a stable self-hosted server use the [`v2.1.3` guide](https://github.com/Huaiyuan-Jing/Molly-s-MC/blob/v2.1.3/docs/server.md).
 
 ## Docker Compose (Linux)
 
