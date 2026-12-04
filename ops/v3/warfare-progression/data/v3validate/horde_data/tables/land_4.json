@@ -1,0 +1,23 @@
+[
+  {
+    "entity": "minecraft:zombie",
+    "weight": 20
+  },
+  {
+    "entity": "mutantszombies:crawler",
+    "weight": 20
+  },
+  {
+    "entity": "spore:inf_human",
+    "weight": 30
+  },
+  {
+    "entity": "spore:hevoker",
+    "weight": 20
+  },
+  {
+    "entity": "spore:stahl",
+    "weight": 10,
+    "max_spawns": 1
+  }
+]

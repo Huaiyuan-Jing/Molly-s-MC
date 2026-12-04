@@ -1,0 +1,18 @@
+[
+  {
+    "entity": "minecraft:drowned",
+    "weight": 45
+  },
+  {
+    "entity": "minecraft:phantom",
+    "weight": 25
+  },
+  {
+    "entity": "spore:inf_drowned",
+    "weight": 20
+  },
+  {
+    "entity": "spore:scavenger",
+    "weight": 10
+  }
+]

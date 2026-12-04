@@ -4,9 +4,9 @@ A modpack for Minecraft **1.21.1**, NeoForge **21.1.267**, and Java **21**, with
 
 ## Install the modpack
 
-1. Download `spore-industrial-survival-2.1.4-prism.mrpack` from the [latest release](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/latest).
+1. Download `spore-industrial-survival-3.0.0-prism.mrpack` from the [v3.0.0 release](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/tag/v3.0.0).
 2. In **Prism Launcher → Add Instance → Import**, select the `.mrpack` and set the instance to **Java 21**. Prism may ask you to confirm downloads from CurseForge and FTB. Verify that the pack came from the release above before proceeding.
-3. Open **Multiplayer → Add Server** from the Minecraft main menu and enter `130.131.17.129:25565` to join the public Molly's MC server. Use the `2.1.4` client with the `2.1.4` server.
+3. Open **Multiplayer → Add Server** from the Minecraft main menu and enter `130.131.17.129:25565` to join the public Molly's MC server. Use the `3.0.0` client with the `3.0.0` server; the server requires a whitelist entry.
 
 The `.mrpack` files contain download manifests and may include pack configuration, but no mod JARs. If a download fails, check access to Modrinth, CurseForge, and FTB instead of substituting a different mod version. See the [release history and v1 manual dependencies](docs/releases.md) or [all GitHub releases](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases).
 
@@ -14,14 +14,14 @@ To verify a download, put `SHA256SUMS` from the same release next to the `.mrpac
 
 ## Host a server
 
-Follow the [Docker Compose and TrueNAS deployment guide](docs/server.md). The template binds to localhost by default and enables online-mode authentication and the whitelist. It creates a new world and does not include the original server's configuration or save.
+Follow the [v3 migration guide](docs/v3-upgrade.md) for Apocalypse Warfare and the [Docker Compose and TrueNAS deployment guide](docs/server.md) for the baseline template. The template binds to localhost by default and enables online-mode authentication and the whitelist. It does not include the original server's save.
 
 ## Build a release
 
 You need Python 3.11 or later. Building does not download JARs or require a previous `.mrpack`. Run from the repository root:
 
 ```sh
-python3 tools/pack.py 2.1.4
+python3 tools/pack.py 3.0.0
 python3 tools/pack.py 1.0.0 --variant manual
 python3 -m unittest discover -s tests -v
 ```

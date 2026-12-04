@@ -1,0 +1,23 @@
+[
+  {
+    "entity": "minecraft:zombie",
+    "weight": 30
+  },
+  {
+    "entity": "minecraft:phantom",
+    "weight": 25
+  },
+  {
+    "entity": "spore:inf_human",
+    "weight": 25
+  },
+  {
+    "entity": "spore:scavenger",
+    "weight": 15
+  },
+  {
+    "entity": "spore:hindenburg",
+    "weight": 5,
+    "max_spawns": 1
+  }
+]

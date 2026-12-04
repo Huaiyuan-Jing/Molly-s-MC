@@ -1,0 +1,18 @@
+[
+  {
+    "entity": "minecraft:zombie",
+    "weight": 45
+  },
+  {
+    "entity": "minecraft:phantom",
+    "weight": 25
+  },
+  {
+    "entity": "spore:inf_human",
+    "weight": 20
+  },
+  {
+    "entity": "spore:scavenger",
+    "weight": 10
+  }
+]

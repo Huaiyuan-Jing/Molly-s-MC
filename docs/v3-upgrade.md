@@ -2,6 +2,10 @@
 
 `3.0.0-dev1` 仅供隔离试验。发行状态见[验收记录](v3-acceptance.md)。不要在生产 `/data` 上直接运行开发版安装器。
 
+正式候选使用 [`3.0.0` 依赖锁](../packs/3.0.0.lock.json)及其 `server-overrides`。在迁移副本现有 `config/openpartiesandclaims-server.toml` 中，仅将 `[serverConfig.claims]` 段的 `enabled` 改为 `false`，不要用只含该段的文件覆盖现有配置。不要移除 Xaero 或修改原版强加载数据。已知风险、未完成的玩法验收见 [3.0.0 发行说明](v3-release-notes.md)。
+
+安装 `ops/v3/warfare-progression/` 到世界 `datapacks/`，不安装 `rehearsal/`。以 `ops/v3/config/` 为基线，再将 `ops/v3/config/incontrol/warfare-spawn.json` 写入 `config/incontrol/spawn.json`、将 `warfare-progression/data/hordes/horde_data/scripts/default.json` 写入 `config/hordes/data/hordes/horde_data/scripts/default.json`，替代旧固定阶段配置。保留 `warfare-progression` 内部资源命名空间，让阶段、波次和 HP 规则保持一致。
+
 ## 迁移副本
 
 1. 从 TrueNAS `app.get_instance minecraft-spore` 读取实时 `/data` 挂载和镜像；从 App 配置记录游戏、加载器、JVM、内存、端口及网络策略。不要导出凭据。自建模板不是生产配置。

@@ -1,0 +1,23 @@
+[
+  {
+    "entity": "minecraft:drowned",
+    "weight": 20
+  },
+  {
+    "entity": "minecraft:phantom",
+    "weight": 20
+  },
+  {
+    "entity": "spore:inf_drowned",
+    "weight": 30
+  },
+  {
+    "entity": "spore:gargoyle",
+    "weight": 20
+  },
+  {
+    "entity": "spore:howitzer",
+    "weight": 10,
+    "max_spawns": 1
+  }
+]

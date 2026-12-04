@@ -1,0 +1,1605 @@
+[
+  {
+    "function": "hordes:set_spawntable",
+    "value": [
+      "v3validate:land_1"
+    ],
+    "conditions": []
+  },
+  {
+    "function": "hordes:set_spawn_amount",
+    "value": 6,
+    "conditions": []
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 100
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s1"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:biome",
+          "value": "#minecraft:is_ocean"
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 100
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s1"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:biome",
+        "value": "#minecraft:is_ocean"
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 100
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s1"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:comparison",
+        "value": {
+          "type": "int",
+          "operation": ">=",
+          "value1": {
+            "name": "hordes:player_pos",
+            "value": "y"
+          },
+          "value2": 90
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 20
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 80
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s2"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:biome",
+          "value": "#minecraft:is_ocean"
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 20
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 80
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s2"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:biome",
+        "value": "#minecraft:is_ocean"
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 20
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 80
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s2"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:comparison",
+        "value": {
+          "type": "int",
+          "operation": ">=",
+          "value1": {
+            "name": "hordes:player_pos",
+            "value": "y"
+          },
+          "value2": 90
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 5
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 25
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 70
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s3"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:biome",
+          "value": "#minecraft:is_ocean"
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 5
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 25
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 70
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s3"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:biome",
+        "value": "#minecraft:is_ocean"
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_1"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 5
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 25
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 70
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s3"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:comparison",
+        "value": {
+          "type": "int",
+          "operation": ">=",
+          "value1": {
+            "name": "hordes:player_pos",
+            "value": "y"
+          },
+          "value2": 90
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 10
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 30
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_4"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 60
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s4"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:biome",
+          "value": "#minecraft:is_ocean"
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 10
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 30
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_4"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 60
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s4"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:biome",
+        "value": "#minecraft:is_ocean"
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 10
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 30
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_4"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 60
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s4"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s5"
+        }
+      },
+      {
+        "name": "hordes:comparison",
+        "value": {
+          "type": "int",
+          "operation": ">=",
+          "value1": {
+            "name": "hordes:player_pos",
+            "value": "y"
+          },
+          "value2": 90
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 5
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 15
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_4"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 30
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:land_5"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 50
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s5"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:biome",
+          "value": "#minecraft:is_ocean"
+        }
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 5
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 15
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_4"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 30
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:ocean_5"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 50
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s5"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:comparison",
+          "value": {
+            "type": "int",
+            "operation": ">=",
+            "value1": {
+              "name": "hordes:player_pos",
+              "value": "y"
+            },
+            "value2": 90
+          }
+        }
+      },
+      {
+        "name": "hordes:biome",
+        "value": "#minecraft:is_ocean"
+      }
+    ]
+  },
+  {
+    "function": "hordes:weighted_random",
+    "value": [
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_2"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 5
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_3"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 6,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 15
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_4"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 30
+      },
+      {
+        "function": "hordes:multiple",
+        "value": [
+          {
+            "function": "hordes:set_spawntable",
+            "value": [
+              "v3validate:high_5"
+            ],
+            "conditions": []
+          },
+          {
+            "function": "hordes:set_spawn_amount",
+            "value": 24,
+            "conditions": []
+          }
+        ],
+        "conditions": [],
+        "weight": 50
+      }
+    ],
+    "conditions": [
+      {
+        "name": "hordes:advancement",
+        "value": "v3validate:s5"
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s1"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s2"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s3"
+        }
+      },
+      {
+        "name": "hordes:not",
+        "value": {
+          "name": "hordes:advancement",
+          "value": "v3validate:s4"
+        }
+      },
+      {
+        "name": "hordes:comparison",
+        "value": {
+          "type": "int",
+          "operation": ">=",
+          "value1": {
+            "name": "hordes:player_pos",
+            "value": "y"
+          },
+          "value2": 90
+        }
+      }
+    ]
+  }
+]

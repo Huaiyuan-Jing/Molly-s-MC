@@ -1,0 +1,565 @@
+[
+  {
+    "when": "position",
+    "mob": "undead_revamp2:bomber",
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mod": "undead_revamp2",
+    "mincount": {
+      "amount": 20,
+      "mod": "undead_revamp2",
+      "hostile": true
+    },
+    "result": "deny"
+  },
+  {
+    "when": "position",
+    "mod": "mutantszombies",
+    "mincount": {
+      "amount": 16,
+      "mod": "mutantszombies",
+      "hostile": true
+    },
+    "result": "deny"
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": [
+      "minecraft:drowned",
+      "minecraft:phantom",
+      "minecraft:zombie",
+      "mutantszombies:crawler",
+      "mutantszombies:zombie_brute",
+      "spore:gargoyle",
+      "spore:hevoker",
+      "spore:hindenburg",
+      "spore:howitzer",
+      "spore:inf_drowned",
+      "spore:inf_human",
+      "spore:ogre",
+      "spore:scavenger",
+      "spore:stahl"
+    ],
+    "scoreboardtags_any": [
+      "overcharged_calamity",
+      "inf_pla_boss",
+      "trinity",
+      "nunny",
+      "apostle"
+    ],
+    "result": "default"
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "minecraft:drowned",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 2.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "minecraft:drowned",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 3.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "minecraft:phantom",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 40.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "minecraft:phantom",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 49.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "minecraft:phantom",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 55.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "minecraft:phantom",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 61.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "minecraft:zombie",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 2.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "minecraft:zombie",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 3.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "mutantszombies:crawler",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 54.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "mutantszombies:crawler",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 63.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "mutantszombies:crawler",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 69.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "mutantszombies:crawler",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 75.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "mutantszombies:zombie_brute",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 200.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "mutantszombies:zombie_brute",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 290.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "mutantszombies:zombie_brute",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 380.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "mutantszombies:zombie_brute",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 500.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:gargoyle",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 145.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:gargoyle",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 181.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:gargoyle",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 217.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:gargoyle",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 253.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:hevoker",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 100.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:hevoker",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 136.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:hevoker",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 172.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:hevoker",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 208.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:hindenburg",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 100.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:hindenburg",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 250.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:hindenburg",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 450.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:hindenburg",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 624.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:howitzer",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 150.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:howitzer",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 350.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:howitzer",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 524.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:inf_drowned",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 64.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:inf_drowned",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 72.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:inf_drowned",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 80.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:inf_drowned",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 88.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:inf_human",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 65.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:inf_human",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 73.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:inf_human",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 81.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:inf_human",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 89.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:ogre",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 300.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:ogre",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 420.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:ogre",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 540.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:ogre",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 700.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:scavenger",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 155.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:scavenger",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 191.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:scavenger",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 227.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:scavenger",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 263.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:stahl",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(2)"
+    },
+    "healthadd": 300.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:stahl",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(3)"
+    },
+    "healthadd": 450.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:stahl",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(4)"
+    },
+    "healthadd": 650.0
+  },
+  {
+    "when": "onjoin",
+    "firstjoin": true,
+    "mob": "spore:stahl",
+    "number": {
+      "name": "v3_runtime_stage",
+      "expression": "eq(5)"
+    },
+    "healthadd": 824.0
+  }
+]

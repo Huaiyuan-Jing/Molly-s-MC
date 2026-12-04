@@ -1,0 +1,14 @@
+[
+  {
+    "entity": "minecraft:zombie",
+    "weight": 70
+  },
+  {
+    "entity": "mutantszombies:crawler",
+    "weight": 20
+  },
+  {
+    "entity": "spore:inf_human",
+    "weight": 10
+  }
+]

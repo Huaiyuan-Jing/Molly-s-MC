@@ -1,0 +1,7 @@
+{
+  "criteria": {
+    "bridge": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

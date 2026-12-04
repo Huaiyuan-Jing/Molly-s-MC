@@ -2,6 +2,10 @@
 
 All releases use Minecraft 1.21.1, NeoForge 21.1.267, and Java 21. Downloads through `2.1.2` retain their original archive bytes.
 
+## v3.0.0 — Apocalypse Warfare
+
+Adds staged waves, Inquisition progression, and server-side emergency item density protection. See the [3.0.0 release notes](v3-release-notes.md) for the claim change, compatibility evidence and known risks.
+
 ## v2.1.4
 
 - [TacZ Unified 0.1.0-beta.1](https://www.curseforge.com/minecraft/mc-mods/tacz-unified/files/9824735), on both sides, adds Create recipes for TaCZ ammunition and firearms. Create and Jade support are enabled; JEI integration loads automatically when present. Unified's direct backpack ammo bridge, NPC firearm behavior, and optional Sable fallback are disabled. TaCZ's own Sable support is unchanged.
