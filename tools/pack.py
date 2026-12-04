@@ -90,7 +90,8 @@ def build_pack(lock: dict, variant: str, output_dir: Path) -> Path:
             if source.is_file():
                 entries[f"{scope}/{source.relative_to(overrides).as_posix()}"] = source.read_bytes()
     output_dir.mkdir(parents=True, exist_ok=True)
-    path = output_dir / f"spore-industrial-survival-{version}-{variant}.mrpack"
+    slug = "apocalypse-warfare" if int(version.split(".", 1)[0]) >= 3 else "spore-industrial-survival"
+    path = output_dir / f"{slug}-{version}-{variant}.mrpack"
     with ZipFile(path, "w") as archive:
         for name, contents in entries.items():
             info = ZipInfo(name, (1980, 1, 1, 0, 0, 0))

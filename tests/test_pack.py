@@ -54,6 +54,17 @@ class PackTests(unittest.TestCase):
                 self.assertEqual(result.returncode, 2)
                 self.assertIn("invalid choice", result.stderr)
 
+    def test_v3_prism_archive_uses_apocalypse_warfare_name(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_pack("3.0.0", "--output-dir", folder)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            path = Path(folder) / "apocalypse-warfare-3.0.0-prism.mrpack"
+            self.assertTrue(path.is_file(), result.stdout)
+            with ZipFile(path) as archive:
+                index = json.loads(archive.read("modrinth.index.json"))
+            self.assertEqual(index["name"], "Molly's MC — Apocalypse Warfare")
+            self.assertEqual(index["versionId"], "3.0.0")
+
     def test_214_prism_pack_preserves_client_mods_and_adds_only_planned_jars(self):
         from tools.pack import client_index, load_version
 
