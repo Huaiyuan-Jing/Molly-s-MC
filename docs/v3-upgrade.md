@@ -1,5 +1,7 @@
 # Apocalypse Warfare：迁移与回滚
 
+> **3.1.0 update:** this is an additive update to a `3.0.0` world. Keep the existing world, datapacks, OPAC claim settings, and `inquisition-guard`. Add the five JARs from `packs/3.1.0.lock.json`, install `ops/forceload/ranks.snbt`, and update clients. Do not repeat the full v3 world migration for 3.1.0. See [3.1.0 release notes](v3.1-release-notes.md).
+
 `3.0.0-dev1` 仅供隔离试验。发行状态见[验收记录](v3-acceptance.md)。不要在生产 `/data` 上直接运行开发版安装器。
 
 正式候选使用 [`3.0.0` 依赖锁](../packs/3.0.0.lock.json)及其 `server-overrides`。在迁移副本现有 `config/openpartiesandclaims-server.toml` 中，仅将 `[serverConfig.claims]` 段的 `enabled` 改为 `false`，不要用只含该段的文件覆盖现有配置。不要移除 Xaero 或修改原版强加载数据。已知风险、未完成的玩法验收见 [3.0.0 发行说明](v3-release-notes.md)。

@@ -2,6 +2,14 @@
 
 All releases use Minecraft 1.21.1, NeoForge 21.1.267, and Java 21. Downloads through `2.1.2` retain their original archive bytes.
 
+## v3.1.0 — Botany and player forceload
+
+Adds Botany Pots 21.1.44, Botany Trees 21.1.7, Bookshelf 21.1.81, and Prickle 21.1.11 on both sides. Hopper Botany Pots can grow cactus and vanilla tree crops and push harvested items into the container below. Recipes, growth times, and drop rates remain upstream defaults. Production continues in a forced chunk with no player nearby.
+
+Adds server-only FTB Ranks 2101.1.5. Its default `member` rank grants the vanilla `/forceload` command nodes (`add`, `query`, `remove`, and `remove all`) to every player without operator status. There is no per-player or server-wide chunk quota, cost, cooldown, expiry, or ownership rule. The vanilla 256-chunk limit per command and the vanilla persistence of forced chunks across restarts are unchanged. Other admin commands are not granted. The existing `inquisition-guard` datapack must remain installed; without it, upstream Inquisition clears forced chunks at boot. See the [player guide](forceload.md), [server notes](../ops/forceload/README.md), and [verification details](v3.1-release-notes.md).
+
+Import `apocalypse-warfare-3.1.0-prism.mrpack` as a separate Prism instance. The client pack excludes server-only FTB Ranks; the server lock installs 50 JARs. Use the `3.1.0` client with the `3.1.0` server.
+
 ## v3.0.0 — Apocalypse Warfare
 
 Adds staged waves, Inquisition progression, and server-side emergency item density protection. See the [3.0.0 release notes](v3-release-notes.md) for the claim change, compatibility evidence and known risks.

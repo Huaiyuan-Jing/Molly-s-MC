@@ -65,6 +65,62 @@ class PackTests(unittest.TestCase):
             self.assertEqual(index["name"], "Molly's MC — Apocalypse Warfare")
             self.assertEqual(index["versionId"], "3.0.0")
 
+    def test_v31_prism_pack_adds_botany_and_excludes_server_only_ranks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result = self.run_pack("3.1.0", "--output-dir", folder)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            path = Path(folder) / "apocalypse-warfare-3.1.0-prism.mrpack"
+            self.assertTrue(path.is_file(), result.stdout)
+            with ZipFile(path) as archive:
+                index = json.loads(archive.read("modrinth.index.json"))
+                names = set(archive.namelist())
+        files = {row["path"]: row for row in index["files"]}
+        self.assertEqual(index["versionId"], "3.1.0")
+        self.assertEqual(index["name"], "Molly's MC — Apocalypse Warfare")
+        self.assertEqual(len(files), 57)
+        planned = {
+            "mods/bookshelf-neoforge-1.21.1-21.1.81.jar",
+            "mods/botanypots-neoforge-1.21.1-21.1.44.jar",
+            "mods/botanytrees-neoforge-1.21.1-21.1.7.jar",
+            "mods/prickle-neoforge-1.21.1-21.1.11.jar",
+        }
+        self.assertLessEqual(planned, files.keys())
+        self.assertNotIn("mods/ftb-ranks-neoforge-2101.1.5.jar", files)
+        for name in planned:
+            self.assertEqual(files[name]["env"], {"client": "required", "server": "required"})
+        self.assertEqual(names, {
+            "modrinth.index.json",
+            "overrides/config/tacz_unified_compat-common.toml",
+            "server-overrides/config/lithium.properties",
+            "server-overrides/config/elements_utilities/features.toml",
+            "server-overrides/config/elements_utilities/settings.toml",
+        })
+
+    def test_v31_repeat_build_is_byte_identical(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "apocalypse-warfare-3.1.0-prism.mrpack"
+            result = self.run_pack("3.1.0", "--output-dir", folder)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            first = path.read_bytes()
+            result = self.run_pack("3.1.0", "--output-dir", folder)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(first, path.read_bytes())
+
+    def test_v31_server_lock_adds_only_planned_jars(self):
+        from tools.install_server_mods import server_mods
+        from tools.pack import load_version
+
+        old = {row["name"]: row for row in server_mods(load_version("3.0.0"))}
+        new = {row["name"]: row for row in server_mods(load_version("3.1.0"))}
+        self.assertEqual({name: new[name] for name in old}, old)
+        self.assertEqual(new.keys() - old.keys(), {
+            "bookshelf-neoforge-1.21.1-21.1.81.jar",
+            "botanypots-neoforge-1.21.1-21.1.44.jar",
+            "botanytrees-neoforge-1.21.1-21.1.7.jar",
+            "prickle-neoforge-1.21.1-21.1.11.jar",
+            "ftb-ranks-neoforge-2101.1.5.jar",
+        })
+
     def test_214_prism_pack_preserves_client_mods_and_adds_only_planned_jars(self):
         from tools.pack import client_index, load_version
 

@@ -1,0 +1,17 @@
+{
+    member: {
+        name: "Member"
+        power: 1
+        condition: "always_active"
+        command.forceload: true
+        command.forceload.add: true
+        command.forceload.add.from: true
+        command.forceload.add.from.to: true
+        command.forceload.query: true
+        command.forceload.query.pos: true
+        command.forceload.remove: true
+        command.forceload.remove.all: true
+        command.forceload.remove.from: true
+        command.forceload.remove.from.to: true
+    }
+}
