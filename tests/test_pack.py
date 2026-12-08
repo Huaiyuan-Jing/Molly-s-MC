@@ -162,6 +162,57 @@ class PackTests(unittest.TestCase):
             ["mixin.chunk.entity_class_groups=false"],
         )
 
+    def test_v311_qol_consolidation_inventory(self):
+        from tools.pack import load_version
+
+        lock = load_version("3.1.1")
+        client = [row for row in lock["mods"] if row["side"] != "server"]
+        server = [row for row in lock["mods"] if row["side"] in ("both", "server")]
+        names = {row["name"] for row in lock["mods"]}
+
+        self.assertEqual(len(client), 61)
+        self.assertEqual(len(server), 51)
+        self.assertNotIn("zergatul.freecam-2.3.2-neoforge-1.21.jar", names)
+        for name in (
+            "tweakerge-0.4.3+mc1.21.1.jar",
+            "forgematica-0.4.3+mc1.21.1.jar",
+            "bocchud-0.4.1+mc1.21.1.jar",
+            "mafglib-0.4.3+mc1.21.1.jar",
+            "JadeAddons-1.21.1-NeoForge-6.1.2.jar",
+        ):
+            self.assertIn(name, names)
+        self.assertFalse(any("sources.jar" in row["name"] for row in lock["mods"]))
+        self.assertEqual(
+            next(row["side"] for row in lock["mods"] if row["name"] == "JadeAddons-1.21.1-NeoForge-6.1.2.jar"),
+            "both",
+        )
+
+    def test_v311_default_config_consolidation(self):
+        base = ROOT / "packs/3.1.1/overrides/config"
+        tweakeroo = json.loads((base / "tweakeroo.json").read_text())
+        litematica = json.loads((base / "litematica.json").read_text())
+        bocchud = json.loads((base / "minihud.json").read_text())
+        ipn = json.loads((base / "inventoryprofilesnext/inventoryprofiles.json").read_text())
+
+        self.assertEqual(tweakeroo["TweakHotkeys"]["tweakFreeCamera"]["keys"], "F6")
+        for name in (
+            "tweakFreeCamera",
+            "tweakHandRestock",
+            "tweakToolSwitch",
+            "tweakSwapAlmostBrokenTools",
+            "tweakInventoryPreview",
+            "tweakShulkerBoxDisplay",
+        ):
+            self.assertTrue(tweakeroo["TweakToggles"][name])
+        self.assertEqual(litematica["Hotkeys"]["openGuiMainMenu"]["keys"], "L")
+        self.assertNotEqual(litematica["Hotkeys"]["openGuiMainMenu"]["keys"], "M")
+        self.assertFalse(bocchud["Generic"]["shulkerBoxPreview"])
+        self.assertFalse(bocchud["Generic"]["inventoryPreviewEnabled"])
+        self.assertFalse(ipn["ModSettings"]["enable_auto_refill"])
+        self.assertFalse(ipn["AutoRefillSettings"]["refill_before_tool_break"])
+        self.assertEqual(ipn["Hotkeys"]["scroll_to_chest"]["main"]["keys"], "")
+        self.assertEqual(ipn["Hotkeys"]["scroll_to_inventory"]["main"]["keys"], "")
+
     def test_lock_rejects_unsafe_or_inconsistent_dependency_rows(self):
         from tools.pack import load_lock
 

@@ -4,13 +4,13 @@ A modpack for Minecraft **1.21.1**, NeoForge **21.1.267**, and Java **21**, with
 
 ## Install the modpack
 
-1. Download [`apocalypse-warfare-3.1.0-prism.mrpack`](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/download/v3.1.0/apocalypse-warfare-3.1.0-prism.mrpack) from the [v3.1.0 release](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/tag/v3.1.0).
+1. Download [`apocalypse-warfare-3.1.1-prism.mrpack`](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/download/v3.1.1/apocalypse-warfare-3.1.1-prism.mrpack) from the [v3.1.1 release](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/tag/v3.1.1).
 2. In **Prism Launcher → Add Instance → Import**, select the `.mrpack` and set the instance to **Java 21**. Prism may ask you to confirm downloads from CurseForge and FTB. Verify that the pack came from the release above before proceeding.
-3. Open **Multiplayer → Add Server** from the Minecraft main menu and enter `130.131.17.129:25565` to join the public Molly's MC server. Use the `3.1.0` client with the `3.1.0` server; the server requires a whitelist entry.
+3. Open **Multiplayer → Add Server** from the Minecraft main menu and enter `130.131.17.129:25565` to join the public Molly's MC server. Use the `3.1.1` client with the `3.1.1` server; the server requires a whitelist entry.
 
 The `.mrpack` files contain download manifests and may include pack configuration, but no mod JARs. If a download fails, check access to Modrinth, CurseForge, and FTB instead of substituting a different mod version. See the [release history and v1 manual dependencies](docs/releases.md) or [all GitHub releases](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases).
 
-To verify the Apocalypse Warfare download, put [`SHA256SUMS-apocalypse-warfare`](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/download/v3.1.0/SHA256SUMS-apocalypse-warfare) beside the `.mrpack` and run `sha256sum -c SHA256SUMS-apocalypse-warfare`. In PowerShell, run `Get-FileHash <filename> -Algorithm SHA256` and compare it to the checksum file. The original `SHA256SUMS` still verifies the legacy filename.
+To verify the Apocalypse Warfare download, put [`SHA256SUMS-apocalypse-warfare`](https://github.com/Huaiyuan-Jing/Molly-s-MC/releases/download/v3.1.1/SHA256SUMS-apocalypse-warfare) beside the `.mrpack` and run `sha256sum -c SHA256SUMS-apocalypse-warfare`. In PowerShell, run `Get-FileHash <filename> -Algorithm SHA256` and compare it to the checksum file. The original `SHA256SUMS` still verifies the legacy filename.
 
 ## Unattended farming and `/forceload`
 
@@ -27,7 +27,7 @@ Follow the [v3 migration guide](docs/v3-upgrade.md) for the Apocalypse Warfare b
 You need Python 3.11 or later. Building does not download JARs or require a previous `.mrpack`. Run from the repository root:
 
 ```sh
-python3 tools/pack.py 3.1.0
+python3 tools/pack.py 3.1.1
 python3 tools/pack.py 1.0.0 --variant manual
 python3 -m unittest discover -s tests -v
 ```

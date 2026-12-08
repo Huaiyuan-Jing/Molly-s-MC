@@ -1,0 +1,21 @@
+{
+  "ModSettings": {
+    "enable_auto_refill": false
+  },
+  "AutoRefillSettings": {
+    "refill_armor": false,
+    "refill_before_tool_break": false
+  },
+  "Hotkeys": {
+    "scroll_to_chest": {
+      "main": {
+        "keys": ""
+      }
+    },
+    "scroll_to_inventory": {
+      "main": {
+        "keys": ""
+      }
+    }
+  }
+}

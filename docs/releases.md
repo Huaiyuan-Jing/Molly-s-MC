@@ -2,6 +2,14 @@
 
 All releases use Minecraft 1.21.1, NeoForge 21.1.267, and Java 21. Downloads through `2.1.2` retain their original archive bytes.
 
+## v3.1.1 — QoL Consolidation
+
+Adds client-side Tweakerge 0.4.3, Forgematica 0.4.3, BoccHUD 0.4.1, and their shared MaFgLib 0.4.3, plus dual-side Jade Addons 6.1.2. Removes client-side Freecam 2.3.2; Tweakerge's native free camera replaces it and is bound to F6 by default. Freecam had no remaining independent dependency.
+
+The client pack ships default de-duplication configuration: Tweakerge handles hand restock, tool switch, almost-broken tool replacement, container preview, and shulker-box preview; IPN auto refill and IPN scroll-to-container bindings are disabled; BoccHUD's duplicate previews are disabled; Mouse Tweaks keeps drag and wheel behavior. Forgematica's `M` navigation is rebound to `L` so Xaero's World Map keeps its default `M`. Players can re-enable any feature.
+
+Import `apocalypse-warfare-3.1.1-prism.mrpack` as a separate Prism instance. The client pack has 61 JARs; the public server lock installs 51 JARs. Use the `3.1.1` client with the `3.1.1` server. See [3.1.1 release notes](v3.1.1-release-notes.md).
+
 ## v3.1.0 — Botany and player forceload
 
 Adds Botany Pots 21.1.44, Botany Trees 21.1.7, Bookshelf 21.1.81, and Prickle 21.1.11 on both sides. Hopper Botany Pots can grow cactus and vanilla tree crops and push harvested items into the container below. Recipes, growth times, and drop rates remain upstream defaults. Production continues in a forced chunk with no player nearby.

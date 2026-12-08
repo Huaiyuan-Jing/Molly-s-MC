@@ -1,6 +1,6 @@
 # Host your own Minecraft server
 
-These instructions create a **new world**. The default `3.1.0` server lock installs **50 JARs** for Minecraft **1.21.1** and NeoForge **21.1.267**. The pinned container image includes Java 21. Players should import the `3.1.0` client pack into Prism. Sodium, Bridging Mod, and Bridging Mod's dependency are client-only; FTB Ranks is server-only. The template does not include the original server's world, quest book, data packs, balance tweaks, or player settings.
+These instructions create a **new world**. The default `3.1.1` server lock installs **51 JARs** for Minecraft **1.21.1** and NeoForge **21.1.267**. The pinned container image includes Java 21. Players should import the `3.1.1` client pack into Prism. Sodium, Bridging Mod, and Bridging Mod's dependency are client-only; FTB Ranks is server-only. The template does not include the original server's world, quest book, data packs, balance tweaks, or player settings.
 
 ## Docker Compose (Linux)
 
@@ -19,10 +19,10 @@ These instructions create a **new world**. The default `3.1.0` server lock insta
    ```sh
    python3 tools/install_server_mods.py --data-dir ./data
    mkdir -p ./data/config
-   cp -n packs/3.1.0/overrides/config/tacz_unified_compat-common.toml ./data/config/
-   cp -n packs/3.1.0/server-overrides/config/lithium.properties ./data/config/
+   cp -n packs/3.1.1/overrides/config/tacz_unified_compat-common.toml ./data/config/
+   cp -n packs/3.1.1/server-overrides/config/lithium.properties ./data/config/
    mkdir -p ./data/config/elements_utilities
-   cp -n packs/3.1.0/server-overrides/config/elements_utilities/*.toml ./data/config/elements_utilities/
+   cp -n packs/3.1.1/server-overrides/config/elements_utilities/*.toml ./data/config/elements_utilities/
    docker compose config --quiet
    docker compose up -d
    docker compose logs -f minecraft
@@ -41,5 +41,7 @@ These instructions create a **new world**. The default `3.1.0` server lock insta
 ## Stop and maintain the server
 
 Use `docker compose stop minecraft` for Docker Compose, or stop the app from the TrueNAS Apps interface. Back up the entire data directory while the server is stopped. Before upgrading, take an offline snapshot and test on a separate copy. The installer does not remove old JARs, so do not use it for in-place upgrades or downgrades. Do not open an upgraded world with an older pack version.
+
+For an existing `3.1.0` server, the `3.1.1` lock adds only `JadeAddons-1.21.1-NeoForge-6.1.2.jar`; it does not add any other server-side JAR and does not replace the world, datapacks, OPAC claim settings, or unrelated configuration. The client pack removes Freecam and adds the four client-only QoL JARs, so players should update their client to `3.1.1`. Jade Addons is the only `3.1.1` server-side change.
 
 For an existing `3.0.0` server, the `3.1.0` lock adds only Bookshelf, Botany Pots, Botany Trees, Prickle, and the server-only FTB Ranks JAR. It does not remove or replace existing locked JARs. Stage those five JARs and copy `ops/forceload/ranks.snbt` to `<level-name>/serverconfig/ftbranks/ranks.snbt`; do not replace the world, datapacks, OPAC claim settings, or unrelated configuration. The client pack adds the four Botany JARs, so players must update to `3.1.0` before placing or viewing the new blocks. FTB Ranks is not required on clients.

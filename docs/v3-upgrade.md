@@ -1,5 +1,7 @@
 # Apocalypse Warfare：迁移与回滚
 
+> **3.1.1 update:** add only `JadeAddons-1.21.1-NeoForge-6.1.2.jar` to an existing `3.1.0` server. The client pack removes Freecam and adds client-side QoL configuration; no world, datapack, or game-rule change is required. See [3.1.1 release notes](v3.1.1-release-notes.md).
+>
 > **3.1.0 update:** this is an additive update to a `3.0.0` world. Keep the existing world, datapacks, OPAC claim settings, and `inquisition-guard`. Add the five JARs from `packs/3.1.0.lock.json`, install `ops/forceload/ranks.snbt`, and update clients. Do not repeat the full v3 world migration for 3.1.0. See [3.1.0 release notes](v3.1-release-notes.md).
 
 `3.0.0-dev1` 仅供隔离试验。发行状态见[验收记录](v3-acceptance.md)。不要在生产 `/data` 上直接运行开发版安装器。

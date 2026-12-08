@@ -9,6 +9,19 @@ from tools.pack import load_version
 
 
 class ServerInstallerTests(unittest.TestCase):
+    def test_default_version_and_311_server_delta(self):
+        from tools import install_server_mods as installer
+
+        old = installer.server_mods(load_version("3.1.0"))
+        new = installer.server_mods(load_version("3.1.1"))
+        self.assertEqual(installer.DEFAULT_VERSION, "3.1.1")
+        self.assertEqual(len(old), 50)
+        self.assertEqual(len(new), 51)
+        self.assertEqual(
+            [row["name"] for row in new if row not in old],
+            ["JadeAddons-1.21.1-NeoForge-6.1.2.jar"],
+        )
+
     def test_bridging_does_not_change_server_mods(self):
         from tools.install_server_mods import server_mods
 
