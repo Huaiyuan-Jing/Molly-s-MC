@@ -2,6 +2,12 @@
 
 All releases use Minecraft 1.21.1, NeoForge 21.1.267, and Java 21. Downloads through `2.1.2` retain their original archive bytes.
 
+## v3.1.2 — Create basin recipe fix
+
+Removes TaCZ Unified Compatibility from both sides to resolve competing iron nugget compacting recipes. TaCZ and Create remain installed. The client now includes 60 mods and the public server lock includes 50. The server list shows the Apocalypse Warfare name and version.
+
+Import `apocalypse-warfare-3.1.2-prism.mrpack` into a fresh Prism instance. Back up existing worlds before upgrading: items registered by the removed mod will disappear when loaded. See the [upgrade guide](v3-upgrade.md).
+
 ## v3.1.1 — QoL Consolidation
 
 Adds client-side Tweakerge 0.4.3, Forgematica 0.4.3, BoccHUD 0.4.1, and their shared MaFgLib 0.4.3, plus dual-side Jade Addons 6.1.2. Removes client-side Freecam 2.3.2; Tweakerge's native free camera replaces it and is bound to F6 by default. Freecam had no remaining independent dependency.

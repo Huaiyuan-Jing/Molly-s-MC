@@ -1,0 +1,4 @@
+[item_chunk_cap]
+max_items = 192
+check_seconds = 1
+just_dropped_seconds = 300

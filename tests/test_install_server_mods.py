@@ -9,12 +9,22 @@ from tools.pack import load_version
 
 
 class ServerInstallerTests(unittest.TestCase):
-    def test_default_version_and_311_server_delta(self):
+    def test_312_removes_only_unified(self):
+        from tools import install_server_mods as installer
+
+        self.assertEqual(installer.DEFAULT_VERSION, "3.1.2")
+        previous = load_version("3.1.1")["mods"]
+        current = load_version(installer.DEFAULT_VERSION)
+        self.assertEqual(current["mods"], [
+            row for row in previous if row["name"] != "tacz_unified_compat-0.1.0-beta.1.jar"
+        ])
+        self.assertEqual(len(installer.server_mods(current)), 50)
+
+    def test_311_server_delta(self):
         from tools import install_server_mods as installer
 
         old = installer.server_mods(load_version("3.1.0"))
         new = installer.server_mods(load_version("3.1.1"))
-        self.assertEqual(installer.DEFAULT_VERSION, "3.1.1")
         self.assertEqual(len(old), 50)
         self.assertEqual(len(new), 51)
         self.assertEqual(

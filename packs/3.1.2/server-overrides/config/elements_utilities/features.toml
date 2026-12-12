@@ -1,0 +1,40 @@
+[spawners]
+spawner_stacking = false
+spawner_mob_stacking = false
+spawner_mob_no_ai = false
+spawner_mob_no_effects = false
+spawner_no_loot_bags = false
+create_farming = false
+
+[mobs]
+natural_mob_stacking = false
+heavy_mob_rules = false
+farm_stacking = false
+mob_detection = false
+hostile_cap = false
+villager_slowdown = false
+mob_griefing = false
+
+[items]
+xp_orbs = false
+loot_bag_detection = true
+item_merging = false
+item_cleanup = false
+item_chunk_cap = true
+valuable_despawn = false
+
+[blocks]
+smart_hoppers = false
+redstone_limiter = false
+leaf_decay = false
+sapling_planting = false
+bone_meal = false
+double_doors = false
+right_click_harvest = false
+
+[players]
+keep_xp = false
+
+[staff]
+lag_report = false
+lag_alert = false

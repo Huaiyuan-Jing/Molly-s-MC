@@ -1,0 +1,15 @@
+{
+  "TweakToggles": {
+    "tweakFreeCamera": true,
+    "tweakHandRestock": true,
+    "tweakToolSwitch": true,
+    "tweakSwapAlmostBrokenTools": true,
+    "tweakInventoryPreview": true,
+    "tweakShulkerBoxDisplay": true
+  },
+  "TweakHotkeys": {
+    "tweakFreeCamera": {
+      "keys": "F6"
+    }
+  }
+}

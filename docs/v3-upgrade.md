@@ -1,5 +1,7 @@
 # Apocalypse Warfare：迁移与回滚
 
+> **3.1.2 update:** Stop the server and back up the entire instance before upgrading. Remove `mods/tacz_unified_compat-0.1.0-beta.1.jar` and `config/tacz_unified_compat-common.toml` on both sides. The installer does not delete old files. Items in the `tacz_unified_compat` namespace disappear on load; restore the backup with the old pack to recover them. Keep TaCZ and Create. Set the server MOTD to `Molly's MC - Apocalypse Warfare v3.1.2` without changing the world directory.
+
 > **3.1.1 update:** add only `JadeAddons-1.21.1-NeoForge-6.1.2.jar` to an existing `3.1.0` server. The client pack removes Freecam and adds client-side QoL configuration; no world, datapack, or game-rule change is required. See [3.1.1 release notes](v3.1.1-release-notes.md).
 >
 > **3.1.0 update:** this is an additive update to a `3.0.0` world. Keep the existing world, datapacks, OPAC claim settings, and `inquisition-guard`. Add the five JARs from `packs/3.1.0.lock.json`, install `ops/forceload/ranks.snbt`, and update clients. Do not repeat the full v3 world migration for 3.1.0. See [3.1.0 release notes](v3.1-release-notes.md).
