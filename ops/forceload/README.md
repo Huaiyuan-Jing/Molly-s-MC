@@ -4,7 +4,7 @@ The production server grants the vanilla `/forceload` command to every player wi
 
 ## Persistence and Spore Inquisition
 
-Forced chunks are stored by vanilla and survive restarts. On a world running Spore Inquisition, the existing `inquisition-guard` world datapack must stay installed: the upstream `inqui:chunkloader` function clears vanilla forced chunks at boot unless the guard overrides it. Production already has the guard. Check `datapack list enabled` includes `file/inquisition-guard`, and check `/forceload query` after a restart. Do not remove or replace that datapack as part of this change.
+Forced chunks are stored by vanilla and survive restarts. On a world running Spore Inquisition, the existing `inquisition-guard` world datapack must stay installed: the upstream `inqui:chunkloader` function clears vanilla forced chunks at boot unless the guard overrides it. Production already has the guard. Check `datapack list enabled` includes `file/inquisition-guard`, and check `/forceload query` after a restart. Do not remove or replace that datapack as part of this change. An SZC (Sub Zero Core) removes every vanilla forced chunk within about 500 blocks of its drop point, including player-added ones; see [`ops/v3/README.md`](../v3/README.md#szc-sub-zero-core).
 
 ## Install
 

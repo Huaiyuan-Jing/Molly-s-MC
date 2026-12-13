@@ -40,8 +40,8 @@
 		home: {
 			enabled: true
 			max: 1
-			warmup: 10
-			cooldown: 120
+			warmup: 0
+			cooldown: 20
 		}
 		jump: { enabled: false }
 		playerspawn: { enabled: false }
@@ -53,8 +53,8 @@
 		}
 		tpa: {
 			enabled: true
-			warmup: 10
-			cooldown: 60
+			warmup: 0
+			cooldown: 20
 		}
 		tpl: { enabled: false }
 		tpx: { enabled: false }

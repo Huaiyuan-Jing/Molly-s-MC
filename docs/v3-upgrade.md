@@ -10,7 +10,7 @@
 
 正式候选使用 [`3.0.0` 依赖锁](../packs/3.0.0.lock.json)及其 `server-overrides`。在迁移副本现有 `config/openpartiesandclaims-server.toml` 中，仅将 `[serverConfig.claims]` 段的 `enabled` 改为 `false`，不要用只含该段的文件覆盖现有配置。不要移除 Xaero 或修改原版强加载数据。已知风险、未完成的玩法验收见 [3.0.0 发行说明](v3-release-notes.md)。
 
-安装 `ops/v3/warfare-progression/` 到世界 `datapacks/`，不安装 `rehearsal/`。以 `ops/v3/config/` 为基线，再将 `ops/v3/config/incontrol/warfare-spawn.json` 写入 `config/incontrol/spawn.json`、将 `warfare-progression/data/hordes/horde_data/scripts/default.json` 写入 `config/hordes/data/hordes/horde_data/scripts/default.json`，替代旧固定阶段配置。保留 `warfare-progression` 内部资源命名空间，让阶段、波次和 HP 规则保持一致。
+安装 `ops/v3/warfare-progression/` 到世界 `datapacks/`，不安装 `rehearsal/`。`ops/v3/config/` 是生产基线，其中 `incontrol/spawn.json` 是分阶段 HP 规则，`hordes/data/hordes/horde_data/scripts/default.json` 与数据包内的同名脚本逐字节相同。The Hordes 把 `config/hordes` 作为优先级最高的内置数据包加载，会覆盖世界数据包里的同名脚本；安装后用 `sha256sum` 核对两份脚本一致，否则尸潮会退回模组默认的僵尸表。保留 `warfare-progression` 内部资源命名空间，让阶段、波次和 HP 规则保持一致。按 [`ops/v3/README.md`](../ops/v3/README.md) 安装保护包、生成 SZC 覆盖，并设置 `MAX_TICK_TIME=600000`。
 
 ## 迁移副本
 
